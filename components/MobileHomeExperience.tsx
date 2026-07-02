@@ -91,49 +91,6 @@ const mobileBanners = [
   },
 ];
 
-const quickCategories = [
-  {
-    label: "Shirt",
-    image: "/catalogue-mens/slim-fit-formal-shirts.png",
-    href: "/products/mens-garments?type=Formal%20Shirts",
-  },
-  {
-    label: "Jeans",
-    image: "/catalogue-mens/jeans-denim-bottoms.png",
-    href: "/products/mens-garments?type=Jeans",
-  },
-  {
-    label: "T-Shirt",
-    image: "/catalogue-mens/round-neck-tshirts.png",
-    href: "/products/mens-garments?type=T-shirts%20and%20polos",
-  },
-  {
-    label: "Trousers",
-    image: "/catalogue-mens/formal-trousers.png",
-    href: "/products/mens-garments?type=Trousers",
-  },
-  {
-    label: "Kurta Sets",
-    image: "/catalogue-women/03_Kurti_Printed_Anarkali.png",
-    href: "/products/ladies-garments?type=Kurtis",
-  },
-  {
-    label: "Tops",
-    image: "/catalogue-women/05_Top_Peplum.png",
-    href: "/products/ladies-garments?type=Tops%20and%20shirts",
-  },
-  {
-    label: "Kids Wear",
-    image: "/catalogue-women/19_Dress_Floral_Midi.png",
-    href: "/products/ladies-garments?gender=Girls",
-  },
-  {
-    label: "Casual",
-    image: "/catalogue-mens/linen-casual-shirts.png",
-    href: "/products/mens-garments?type=Casual%20Shirts",
-  },
-];
-
 function normalizeSearch(value: string) {
   return value.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
 }
@@ -314,7 +271,11 @@ export default function MobileHomeExperience() {
                   alt={category.label}
                   fill
                   sizes="58px"
-                  className="object-contain object-bottom"
+                  className={`object-cover object-center ${
+                    category.image.startsWith("/catalogue-women/")
+                      ? "scale-[1.07]"
+                      : ""
+                  }`}
                 />
               </div>
               <span className="mt-1 block truncate text-[10px] font-black uppercase leading-4 text-[#282c3f]">
@@ -412,31 +373,10 @@ export default function MobileHomeExperience() {
 
       <section className="bg-white px-1 pb-3">
         <div className="flex min-h-10 items-center justify-center gap-3 rounded-md border border-dashed border-[#bfc0c6] bg-white text-center">
-          <span className="h-5 w-12 rounded-sm bg-[#14213d]" />
+          <span className="h-5 w-12 rounded-sm bg-[#D4AF36]" />
           <span className="text-xs font-black text-[#282c3f]">
             Flat 7.5% Cashback
           </span>
-        </div>
-      </section>
-
-      <section className="bg-white px-3 pb-4">
-        <div className="grid grid-cols-4 gap-x-3 gap-y-4">
-          {quickCategories.map((category) => (
-            <Link key={category.label} href={category.href} className="text-center">
-              <div className="relative mx-auto h-[66px] w-full overflow-hidden rounded-xl bg-[#fff4ed]">
-                <Image
-                  src={category.image}
-                  alt={category.label}
-                  fill
-                  sizes="25vw"
-                  className="object-contain object-bottom p-1"
-                />
-              </div>
-              <span className="mt-1 block truncate text-[11px] font-medium text-black">
-                {category.label}
-              </span>
-            </Link>
-          ))}
         </div>
       </section>
 
@@ -458,7 +398,11 @@ export default function MobileHomeExperience() {
                   alt={product.imageAlt}
                   fill
                   sizes="50vw"
-                  className="object-cover object-bottom"
+                  className={`object-cover object-center ${
+                    product.image.startsWith("/catalogue-women/")
+                      ? "scale-[1.07]"
+                      : ""
+                  }`}
                 />
                 <span className="absolute bottom-2 left-2 rounded-sm bg-white/95 px-1.5 py-0.5 text-[10px] font-black text-[#282c3f] shadow-sm">
                   {(4 + (index % 5) / 10).toFixed(1)}{" "}

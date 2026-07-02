@@ -48,7 +48,6 @@ function SafeImage({
   fill?: boolean;
 }) {
   const [imageSrc, setImageSrc] = useState(src || fallback);
-
   if (fill) {
     return (
       <Image
@@ -58,7 +57,7 @@ function SafeImage({
         sizes="(max-width: 768px) 100vw, 38vw"
         priority={priority}
         onError={() => setImageSrc(fallback)}
-        className="object-cover object-top"
+        className="object-contain object-center"
       />
     );
   }
@@ -72,7 +71,7 @@ function SafeImage({
         height={700}
         priority={priority}
         onError={() => setImageSrc(fallback)}
-        className="mx-auto h-auto max-h-[700px] w-full max-w-[520px] object-contain"
+        className="mx-auto h-auto max-h-[700px] w-full max-w-[520px] object-contain object-center"
       />
     </div>
   );
@@ -138,9 +137,9 @@ export default function ProductImageGallery({
               <button
                 type="button"
                 onClick={() => setSimilarOpen(true)}
-                className="absolute bottom-5 left-5 rounded-[10px] bg-white px-3 py-2 text-sm font-black text-[#282c3f] shadow-sm"
+                className="absolute bottom-5 left-5 inline-flex min-h-9 items-center gap-1.5 rounded-[10px] bg-white px-3 py-2 text-sm font-black text-[#282c3f] shadow-[0_4px_14px_rgba(40,44,63,0.18)]"
               >
-                View Similar
+                <span>View Similar</span>
               </button>
               <Link
                 href="#mobile-ratings-reviews"
@@ -211,7 +210,7 @@ export default function ProductImageGallery({
                           alt={product.imageAlt}
                           fill
                           sizes="148px"
-                          className="object-cover"
+                          className="object-contain object-center"
                         />
                         <div className="absolute bottom-2 left-2 rounded bg-white/90 px-2 py-1 text-xs font-black text-[#282c3f]">
                           4.3 <span className="text-[#14958f]">★</span>
@@ -249,11 +248,11 @@ export default function ProductImageGallery({
         ) : null}
       </div>
 
-      <div className="hidden gap-2 sm:grid sm:grid-cols-2">
+      <div className="hidden gap-px sm:grid sm:grid-cols-2">
         {images.slice(0, 4).map((item, index) => (
           <div
             key={`${item.src}-${index}`}
-            className="group relative min-h-[360px] overflow-hidden bg-white sm:min-h-[500px]"
+            className="group relative aspect-[3/4] overflow-hidden bg-[#f5f2ef]"
           >
             <SafeImage
               src={item.src}

@@ -101,10 +101,10 @@ export default function AddToEnquiryButton({
       type="button"
       onClick={addToBasket}
       disabled={disabled}
-      className={`inline-flex min-h-9 items-center justify-center whitespace-nowrap ${
+      className={`inline-flex min-h-8 items-center justify-center whitespace-nowrap ${
         tone === "myntra"
-          ? "rounded-[10px] bg-[#D4AF36] px-4 py-2 text-xs font-black text-black shadow-sm transition hover:bg-[#D4AF36] disabled:bg-[#D4AF36] sm:rounded-[4px]"
-          : "rounded-full bg-[#c9a16b] px-6 py-3 text-xs font-bold tracking-[0.1em] text-black transition hover:bg-[#d4b38a] disabled:bg-gray-300"
+          ? "rounded-[10px] bg-[#D4AF36] px-3.5 py-1.5 text-xs font-black text-black shadow-sm transition hover:bg-[#D4AF36] disabled:bg-[#D4AF36] sm:rounded-[4px]"
+          : "rounded-full bg-[#c9a16b] px-4 py-2 text-xs font-bold tracking-[0.1em] text-black transition hover:bg-[#d4b38a] disabled:bg-gray-300"
       } uppercase disabled:cursor-not-allowed ${
         fullWidth ? "w-full" : ""
       }`}
@@ -113,7 +113,7 @@ export default function AddToEnquiryButton({
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="mr-2 size-5"
+          className="mr-2 size-4"
         >
           <path
             d="M6.5 8.5h11l-.8 11h-9.4l-.8-11Z"

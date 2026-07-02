@@ -235,7 +235,11 @@ function PromoSection({
                 alt={item.title}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                className="object-cover object-center transition duration-700 group-hover:scale-105"
+                className={`object-cover object-center transition duration-700 ${
+                  item.image.startsWith("/catalogue-women/")
+                    ? "scale-[1.07] group-hover:scale-[1.08]"
+                    : "group-hover:scale-105"
+                }`}
               />
 
               {item.badge ? (
@@ -284,7 +288,11 @@ function EditorialSection({
                 alt={item.title}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                className="object-cover object-center"
+                className={`object-cover object-center ${
+                  item.image.startsWith("/catalogue-women/")
+                    ? "scale-[1.07]"
+                    : ""
+                }`}
               />
             </div>
             <div className="px-1 pt-3 sm:px-3 sm:pt-4">

@@ -320,6 +320,15 @@ const generatedProducts: ExportProduct[] = generatedProductTypes.flatMap(
       createGeneratedProduct(categorySlug, type, variant, variantIndex, typeIndex)
     );
   }
+).filter(
+  (product) =>
+    ![
+      "tops-and-shirts-classic",
+      "tops-and-shirts-premium",
+      "tops-and-shirts-export-ready",
+      "tops-and-shirts-private-label",
+      "tops-and-shirts-bulk-supply",
+    ].includes(product.slug)
 );
 
 const mensCatalogueImageOverrides: Record<string, string> = {
@@ -1601,166 +1610,6 @@ const baseExportProducts: ExportProduct[] = [
   },
 
   /* ===================== LADIES DRESSES ===================== */
-  {
-    slug: "casual-dresses",
-    categorySlug: "ladies-garments",
-    name: "Casual Dresses",
-    shortName: "Casual Dresses",
-    type: "Dresses and gowns",
-    image:
-      "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=85",
-    imageAlt: "Casual ladies dresses",
-    summary: "Casual dresses for boutiques, retail stores and export buyers.",
-    description:
-      "Casual dresses are export-ready fashion garments suitable for boutiques, online stores, importers and private-label brands.",
-    minOrder: "300 - 1000 pieces",
-    leadTime: "25 - 45 days",
-    packaging: "Polybag / carton / buyer label packing",
-    origin: "India",
-    applications: ["Retail fashion", "Boutiques", "Private label", "Wholesale"],
-    specifications: [
-      { label: "Product Type", value: "Casual ladies dresses" },
-      { label: "Fabric Options", value: "Cotton, rayon, viscose, polyester blends" },
-      { label: "Size Range", value: "XS to XXL / buyer-specific sizing" },
-      { label: "Branding", value: "Custom label, tag and packing available" },
-      { label: "Export Use", value: "Retail, wholesale and private label" },
-    ],
-    availableOptions: [
-      "Printed casual dresses",
-      "Solid casual dresses",
-      "Summer dresses",
-      "Daywear dresses",
-      "Custom pattern dresses",
-    ],
-  },
-  {
-    slug: "party-dresses",
-    categorySlug: "ladies-garments",
-    name: "Party Dresses",
-    shortName: "Party Dresses",
-    type: "Dresses and gowns",
-    image:
-      "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1400&q=85",
-    imageAlt: "Party dresses for export",
-    summary: "Party dresses for boutiques, fashion retailers and private labels.",
-    description:
-      "Party dresses can be developed in fashionable silhouettes, trims, embellishments and buyer-specific designs for export markets.",
-    minOrder: "300 - 1000 pieces",
-    leadTime: "30 - 50 days",
-    packaging: "Premium polybag / carton packing",
-    origin: "India",
-    applications: ["Fashion retail", "Boutiques", "Private label", "Wholesale"],
-    specifications: [
-      { label: "Product Type", value: "Party dresses" },
-      { label: "Fabric Options", value: "Georgette, satin, viscose, polyester blends" },
-      { label: "Style Options", value: "Mini, midi, maxi, evening styles" },
-      { label: "Branding", value: "Custom label and tag support" },
-      { label: "Packing", value: "Retail or export carton packing" },
-    ],
-    availableOptions: [
-      "Evening dresses",
-      "Cocktail dresses",
-      "Embellished dresses",
-      "Fashion party dresses",
-      "Private label party dresses",
-    ],
-  },
-  {
-    slug: "maxi-dresses",
-    categorySlug: "ladies-garments",
-    name: "Maxi Dresses",
-    shortName: "Maxi Dresses",
-    type: "Dresses and gowns",
-    image:
-      "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=1400&q=85",
-    imageAlt: "Maxi dresses export",
-    summary: "Maxi dresses for resort wear, boutiques and seasonal collections.",
-    description:
-      "Maxi dresses are available in printed, solid, flowy and custom designs for fashion retailers and private-label buyers.",
-    minOrder: "300 - 1000 pieces",
-    leadTime: "25 - 45 days",
-    packaging: "Individual polybag / carton packing",
-    origin: "India",
-    applications: ["Resort wear", "Boutiques", "Online stores", "Wholesale"],
-    specifications: [
-      { label: "Product Type", value: "Maxi dresses" },
-      { label: "Fabric Options", value: "Rayon, viscose, cotton, georgette" },
-      { label: "Length Options", value: "Full length / buyer-specific sizing" },
-      { label: "Design Options", value: "Printed, solid, embroidered" },
-      { label: "Branding", value: "Private label support available" },
-    ],
-    availableOptions: [
-      "Printed maxi dresses",
-      "Solid maxi dresses",
-      "Resort maxi dresses",
-      "Boho maxi dresses",
-      "Custom maxi dresses",
-    ],
-  },
-  {
-    slug: "shirt-dresses",
-    categorySlug: "ladies-garments",
-    name: "Shirt Dresses",
-    shortName: "Shirt Dresses",
-    type: "Dresses and gowns",
-    image:
-      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85",
-    imageAlt: "Ladies shirt dresses",
-    summary: "Shirt dresses for smart casual collections and retail buyers.",
-    description:
-      "Shirt dresses combine tailored shirt styling with dress silhouettes for modern womenswear and private-label collections.",
-    minOrder: "300 - 1000 pieces",
-    leadTime: "25 - 45 days",
-    packaging: "Folded polybag / carton packing",
-    origin: "India",
-    applications: ["Smart casual wear", "Retail", "Boutiques", "Private label"],
-    specifications: [
-      { label: "Product Type", value: "Shirt dresses" },
-      { label: "Fabric Options", value: "Cotton, rayon, linen blends, viscose" },
-      { label: "Style Options", value: "Belted, button-down, relaxed fit" },
-      { label: "Size Range", value: "XS to XXL / buyer-specific sizing" },
-      { label: "Packing", value: "Export carton packing" },
-    ],
-    availableOptions: [
-      "Button-down shirt dresses",
-      "Belted shirt dresses",
-      "Printed shirt dresses",
-      "Solid shirt dresses",
-      "Private label shirt dresses",
-    ],
-  },
-  {
-    slug: "evening-dresses",
-    categorySlug: "ladies-garments",
-    name: "Evening Dresses",
-    shortName: "Evening Dresses",
-    type: "Dresses and gowns",
-    image:
-      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=85",
-    imageAlt: "Evening dresses export",
-    summary: "Evening dresses for premium fashion and boutique collections.",
-    description:
-      "Evening dresses can be produced in elegant silhouettes, premium fabrics, buyer-specific trims and private-label packaging.",
-    minOrder: "300 - 1000 pieces",
-    leadTime: "30 - 55 days",
-    packaging: "Premium garment packing / carton packing",
-    origin: "India",
-    applications: ["Boutiques", "Fashion retail", "Private label", "Wholesale"],
-    specifications: [
-      { label: "Product Type", value: "Evening dresses" },
-      { label: "Fabric Options", value: "Satin, georgette, chiffon, polyester blends" },
-      { label: "Style Options", value: "Midi, maxi, evening silhouettes" },
-      { label: "Branding", value: "Custom label and premium packing support" },
-      { label: "Export Use", value: "Boutique and fashion retail" },
-    ],
-    availableOptions: [
-      "Elegant evening dresses",
-      "Satin evening dresses",
-      "Chiffon evening dresses",
-      "Boutique evening dresses",
-      "Custom evening dresses",
-    ],
-  },
   ...generatedProducts,
 ];
 

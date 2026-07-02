@@ -157,10 +157,10 @@ export default function HomeCategoryShowcase() {
                     alt={item.title}
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 275px"
-                    className={`object-center transition duration-700 group-hover:scale-[1.02] ${
-                      item.image.startsWith("/catalogue-")
-                        ? "object-cover"
-                        : "object-cover"
+                    className={`object-cover object-center transition duration-700 ${
+                      item.image.startsWith("/catalogue-women/")
+                        ? "scale-[1.07] group-hover:scale-[1.08]"
+                        : "group-hover:scale-[1.02]"
                     }`}
                   />
                 </div>

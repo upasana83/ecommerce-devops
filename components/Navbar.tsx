@@ -165,8 +165,8 @@ function CartIcon() {
       strokeLinejoin="round"
       strokeWidth="1.8"
     >
-      <path d="M6.5 8.5h11l.85 11H5.65l.85-11Z" />
-      <path d="M9 8.5a3 3 0 0 1 6 0" />
+      <path d="M6.8 8.5h10.4l1 10.5H5.8l1-10.5Z" />
+      <path d="M9.2 8.5V7.3a2.8 2.8 0 0 1 5.6 0v1.2" />
     </svg>
   );
 }
@@ -201,8 +201,10 @@ function UserIcon() {
       strokeLinejoin="round"
       strokeWidth="1.8"
     >
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 21c1.6-4.2 4.2-6 8-6s6.4 1.8 8 6" />
+      <circle cx="12" cy="7.2" r="3.4" />
+      <path d="M6 19.5v-2.1c0-2.4 1.2-4.5 3.1-5.8" />
+      <path d="M18 19.5v-2.1c0-2.4-1.2-4.5-3.1-5.8" />
+      <path d="M6 19.5h12" />
     </svg>
   );
 }
@@ -244,12 +246,20 @@ function BackIcon() {
 
 function DrawerArrow({ rotated = false }: { rotated?: boolean }) {
   return (
-  <span
-  aria-hidden="true"
-  className="grid size-4 place-items-center text-sm font-normal leading-none text-[#94969f]"
->
-  {">"}
-</span>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      className={`size-3.5 shrink-0 text-[#9aa0aa] transition-transform ${
+        rotated ? "rotate-90" : ""
+      }`}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.8"
+    >
+      <path d="m6 4 4 4-4 4" />
+    </svg>
   );
 }
 
@@ -642,7 +652,7 @@ className="grid h-9 w-9 place-items-center bg-transparent text-black transition 
                   </Link>
                 );
               })}
-
+{/* 
               <Link
                 href="/contact"
 
@@ -650,7 +660,7 @@ className="hidden md:flex rounded-full bg-white px-5 xl:px-7 py-2.5 xl:py-3.5 te
              >
 
                 Enquire
-              </Link>
+              </Link> */}
             </div>
 
         {/* <div className="flex shrink-0 items-center gap-2 xl:hidden">

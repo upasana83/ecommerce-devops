@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CatalogProductCard from "@/components/CatalogProductCard";
+import OfferDetailsCard from "@/components/OfferDetailsCard";
 import ProductImageGallery from "@/components/ProductImageGallery";
 import ProductPurchasePanel from "@/components/ProductPurchasePanel";
 import ProductShareButton from "@/components/ProductShareButton";
@@ -115,6 +116,11 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const relatedProducts = getProductsByCategory(product.categorySlug).filter(
     (item) => item.slug !== product.slug
   );
+  const sameTypeProducts = relatedProducts.filter(
+    (item) => item.type === product.type
+  );
+  const productTypeProducts =
+    sameTypeProducts.length > 0 ? sameTypeProducts : relatedProducts;
   const inventory = getProductInventory(product.slug);
   const clothingLabel =
     product.categorySlug === "mens-garments"
@@ -131,24 +137,23 @@ export default async function ProductDetailPage({ params }: PageProps) {
       alt: product.imageAlt,
     },
     {
-      src: relatedProducts[0]?.image || category.image,
-      alt: relatedProducts[0]?.imageAlt || category.imageAlt,
+      src: productTypeProducts[0]?.image || product.image,
+      alt: productTypeProducts[0]?.imageAlt || product.imageAlt,
       caption: "Breathes Easy Feels Light",
     },
     {
-      src: relatedProducts[1]?.image || product.image,
-      alt: relatedProducts[1]?.imageAlt || product.imageAlt,
+      src: productTypeProducts[1]?.image || product.image,
+      alt: productTypeProducts[1]?.imageAlt || product.imageAlt,
     },
     {
-      src: relatedProducts[2]?.image || category.image,
-      alt: relatedProducts[2]?.imageAlt || category.imageAlt,
+      src: productTypeProducts[2]?.image || product.image,
+      alt: productTypeProducts[2]?.imageAlt || product.imageAlt,
       caption: `${product.type} Range`,
     },
   ];
   const colorImages = [
     product.image,
-    category.image,
-    ...relatedProducts.slice(0, 8).map((item) => item.image),
+    ...productTypeProducts.slice(0, 9).map((item) => item.image),
   ];
   const mobileColorImages = colorImages.slice(0, 4);
 
@@ -216,7 +221,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           categorySlug={product.categorySlug}
           type={product.type}
           galleryImages={galleryImages}
-          similarProducts={relatedProducts.slice(0, 8)}
+          similarProducts={productTypeProducts.slice(0, 8)}
         />
 
         <aside className="h-fit min-w-0 max-w-full overflow-hidden bg-white px-5 py-2 lg:sticky lg:top-28 lg:p-0">
@@ -309,7 +314,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
             </p>
           </div>
 
-          <div className="mt-5 max-w-full overflow-hidden rounded-[16px] border border-[#d4d5d9] bg-white lg:hidden">
+          <OfferDetailsCard />
+
+          <div className="hidden">
             <div className="flex min-w-0 items-center gap-3 px-3 py-3">
               <div className="grid size-12 shrink-0 place-items-center rounded-full bg-[#D4AF36] text-center text-[10px] font-black uppercase leading-[0.85] text-black">
                 <span>
@@ -351,14 +358,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   <img
                     src={image}
                     alt=""
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-contain object-center"
                   />
                 </Link>
               ))}
             </div>
             <div className="mt-4 hidden flex-wrap gap-3 lg:flex">
               {colorImages.map((image, index) => {
-                const linkedProduct = index <= 1 ? null : relatedProducts[index - 2];
+                const linkedProduct = index === 0 ? null : productTypeProducts[index - 1];
 
                 return (
                   <Link
@@ -374,7 +381,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     <img
                       src={image}
                       alt=""
-                      className="h-full w-full object-contain object-center p-1"
+                      className="h-full w-full object-contain object-center"
                     />
                   </Link>
                 );
@@ -394,7 +401,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
         </aside>
       </section>
 
-      {relatedProducts.length > 0 ? (
+      {productTypeProducts.length > 0 ? (
         <section className="border-t border-black/10 px-3 py-12 sm:px-6 lg:px-10 lg:py-16">
           <div className="mx-auto max-w-[1800px]">
             <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -404,7 +411,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 </p>
 
                 <h2 className="text-3xl leading-tight sm:text-4xl">
-                  More in {category.title}.
+                  More in {product.type}.
                 </h2>
               </div>
 
@@ -417,7 +424,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             </div>
 
             <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 lg:gap-x-7 lg:gap-y-10 xl:grid-cols-5">
-              {relatedProducts.slice(0, 5).map((related, index) => (
+              {productTypeProducts.slice(0, 5).map((related, index) => (
                 <CatalogProductCard
                   key={related.slug}
                   product={related}

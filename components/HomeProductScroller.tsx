@@ -214,9 +214,9 @@ export default function HomeProductScroller() {
                       alt={product.imageAlt}
                       fill
                       sizes="(max-width: 640px) 72vw, (max-width: 1024px) 260px, 20vw"
-                      className={`object-contain object-bottom transition duration-500 ${
+                      className={`object-cover object-center transition duration-500 ${
                         hasEmbeddedFrame
-                          ? "scale-[1.14] group-hover:scale-[1.15]"
+                          ? "scale-[1.07] group-hover:scale-[1.08]"
                           : "group-hover:scale-[1.015]"
                       }`}
                     />

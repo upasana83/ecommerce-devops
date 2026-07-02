@@ -36,7 +36,7 @@ export default function CatalogProductCard({
   const price = 499 + ((index * 47) % 700);
   const mrp = price + 900 + ((index * 23) % 700);
   const discount = Math.round(((mrp - price) / mrp) * 100);
-  const hasCatalogueFrame = imageSrc.startsWith("/catalogue-");
+  const hasCatalogueFrame = imageSrc.startsWith("/catalogue-women/");
 
   if (variant === "myntra") {
     return (
@@ -52,9 +52,9 @@ export default function CatalogProductCard({
               fill
               sizes="(max-width: 768px) 50vw, (max-width: 1280px) 25vw, 18vw"
               onError={() => setImageSrc(fallbackImage)}
-              className={`object-bottom transition duration-500 ${
+              className={`object-cover object-center transition duration-500 ${
                 hasCatalogueFrame
-                  ? "object-cover group-hover:scale-[1.015]"
+                  ? "scale-[1.07] group-hover:scale-[1.08]"
                   : "object-cover group-hover:scale-[1.015]"
               }`}
             />
