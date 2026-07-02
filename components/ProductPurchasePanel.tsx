@@ -386,7 +386,7 @@ export default function ProductPurchasePanel({
             </div>
           </div>
         </div>
-      {/* <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3">
   <button className="h-14 flex-1 rounded bg-[#d8b42f] px-6 text-sm font-bold uppercase">
     ADD TO BAG
   </button>
@@ -398,7 +398,7 @@ export default function ProductPurchasePanel({
       className="h-14 min-w-[145px] px-6 text-sm"
     />
   </div>
-</div> */}
+</div>
       </div>
 
       <div className="mt-4 border-t border-black/10 pt-4 lg:mt-8 lg:pt-7">
