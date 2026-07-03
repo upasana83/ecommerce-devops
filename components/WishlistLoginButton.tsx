@@ -143,7 +143,7 @@ export default function WishlistLoginButton({
 
       {open ? (
         <div
-          className="fixed inset-0 z-[200] overflow-y-auto bg-black/45 px-3 py-6 sm:px-6"
+          className="fixed inset-0 z-[200] overflow-y-auto bg-[#fff0f3]/95 px-0 sm:px-6"
           role="dialog"
           aria-modal="true"
         >
@@ -154,24 +154,24 @@ export default function WishlistLoginButton({
             onClick={resetModal}
           />
 
-          <div className="relative mx-auto mt-16 w-full max-w-[430px] overflow-hidden bg-white text-[#282c3f] shadow-2xl sm:mt-20">
+          <div className="relative mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-white text-[#282c3f] shadow-2xl sm:my-6 sm:min-h-[620px]">
               <button
                 type="button"
                 aria-label="Close login form"
                 onClick={resetModal}
-                className="absolute right-4 top-4 z-10 grid size-8 place-items-center rounded-full bg-[#f5f5f6] text-xl leading-none text-black/60 transition hover:text-black"
+                className="absolute right-4 top-4 z-10 grid size-8 place-items-center rounded-full bg-white/90 text-xl leading-none text-black/60 shadow-sm transition hover:text-black"
               >
                 x
               </button>
 
-            <div className="px-8 py-10">
-              <h2 className="text-2xl font-black leading-tight">
+            <div className="px-5 py-10">
+              <h2 className="text-[22px] font-black leading-tight">
                 Login <span className="font-normal">or</span> Signup
               </h2>
 
               {step === "mobile" ? (
                 <>
-                  <label className="mt-10 grid border border-[#d4d5d9] px-4 py-3 text-sm focus-within:border-[#c9a16b]">
+                  <label className="mt-8 grid border border-[#d4d5d9] px-3 py-3 text-sm focus-within:border-[#ff3f6c]">
                     <span className="sr-only">Mobile Number</span>
                     <span className="flex items-center gap-3">
                       <span className="text-[#7e818c]">+91</span>
@@ -194,13 +194,13 @@ export default function WishlistLoginButton({
                       type="checkbox"
                       checked={accepted}
                       onChange={(event) => setAccepted(event.target.checked)}
-                      className="mt-1 size-4 shrink-0 accent-[#c9a16b]"
+                      className="mt-1 size-4 shrink-0 accent-[#ff3f6c]"
                     />
                     <span>
                       By continuing, I agree to the{" "}
-                      <span className="font-black text-[#c9a16b]">Terms of Use</span>{" "}
+                      <span className="font-black text-[#ff3f6c]">Terms of Use</span>{" "}
                       &amp;{" "}
-                      <span className="font-black text-[#c9a16b]">Privacy Policy</span>{" "}
+                      <span className="font-black text-[#ff3f6c]">Privacy Policy</span>{" "}
                       and I am above 18 years old.
                     </span>
                   </label>
@@ -209,7 +209,7 @@ export default function WishlistLoginButton({
                     type="button"
                     disabled={!canContinue}
                     onClick={sendOtp}
-                    className="mt-8 flex min-h-12 w-full items-center justify-center bg-[#c9a16b] px-6 py-3 text-sm font-black uppercase text-white transition hover:bg-[#b88d55] disabled:bg-[#a4adbd]"
+                    className="mt-8 flex min-h-12 w-full items-center justify-center bg-[#ff3f6c] px-6 py-3 text-sm font-black uppercase text-white transition hover:bg-[#e93561] disabled:bg-[#9fa1aa] disabled:text-white"
                   >
                     Continue
                   </button>
@@ -221,7 +221,7 @@ export default function WishlistLoginButton({
                   <p className="mt-8 text-sm leading-6 text-[#535766]">
                     Enter the 6 digit OTP sent to +91 {mobile}.
                   </p>
-                  <label className="mt-5 grid border border-[#d4d5d9] px-4 py-3 text-sm focus-within:border-[#c9a16b]">
+                  <label className="mt-5 grid border border-[#d4d5d9] px-4 py-3 text-sm focus-within:border-[#ff3f6c]">
                     <span className="sr-only">OTP</span>
                     <input
                       type="tel"
@@ -238,14 +238,14 @@ export default function WishlistLoginButton({
                     type="button"
                     disabled={!canVerify}
                     onClick={verifyOtp}
-                    className="mt-8 flex min-h-12 w-full items-center justify-center bg-[#c9a16b] px-6 py-3 text-sm font-black uppercase text-white transition hover:bg-[#b88d55] disabled:bg-[#a4adbd]"
+                    className="mt-8 flex min-h-12 w-full items-center justify-center bg-[#ff3f6c] px-6 py-3 text-sm font-black uppercase text-white transition hover:bg-[#e93561] disabled:bg-[#9fa1aa] disabled:text-white"
                   >
                     Verify OTP
                   </button>
                   <button
                     type="button"
                     onClick={sendOtp}
-                    className="mt-4 text-sm font-black text-[#c9a16b]"
+                    className="mt-4 text-sm font-black text-[#ff3f6c]"
                   >
                     Resend OTP
                   </button>
@@ -266,7 +266,7 @@ export default function WishlistLoginButton({
 
               <p className="mt-10 text-sm text-[#7e818c]">
                 Have trouble logging in?{" "}
-                <span className="font-black text-[#c9a16b]">Get help</span>
+                <span className="font-black text-[#ff3f6c]">Get help</span>
               </p>
             </div>
           </div>

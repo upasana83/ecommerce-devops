@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+} from "react";
 import CatalogProductCard from "@/components/CatalogProductCard";
 import { exportCategories, type ExportCategory } from "@/data/site";
 import type { ExportProduct } from "@/data/products";
@@ -16,21 +23,257 @@ type ProductCategoryClientProps = {
 };
 
 const brandOptions = ["Lotus Impex", "Private Label", "Bulk Supply", "Export Ready"];
+const expandedBrandOptions = [
+  "30 Looks",
+  "3 Butterflies",
+  "7Threads",
+  "9rasa",
+  "69 Fashion Street",
+  "4WRD by Dressberry",
+  "Anouk Rustic",
+  "Anouk",
+  "Anouk Mirage",
+  "ADA",
+  "all about you",
+  "AURELIA",
+  "Anouk X fwd",
+  "Aakhiya",
+  "AKIMIA",
+  "Aurvikah",
+  "ANKHNOOR",
+  "Aaradhya Fashion",
+  "Ashvy",
+  "Advya",
+  "AMOUS",
+  "AADVIKA",
+  "Aura Glam",
+  "Anni Designer",
+  "ANEKYA",
+  "anayna",
+  "AFFLEON",
+  "Anushil",
+  "ANGIYA",
+  "Akshatani",
+  "ADYASAA THE LABEL",
+  "Abhi",
+  "ASAD GARMENTS",
+  "AKKRITI BY PANTALOONS",
+  "Aurs Fab",
+  "ALENJAN",
+  "Aangan of Kutch",
+  "AMUKTI",
+  "AVELLY",
+  "ANTARMANA FASHIONS",
+  "akheri",
+  "Avantrys",
+  "ARAVALI",
+  "ADHOVASTRAA",
+  "AUTUMN LANE",
+  "AFFO",
+  "Aarti Fashion",
+  "aturabi",
+  "ASPORA",
+  "ANNSH APPAREL",
+  "Amayra",
+  "Ahalyaa",
+  "ADITEE",
+  "ASHEERA",
+  "Arlina Couture",
+  "AMAHI",
+  "Aktasa",
+  "AAHWAN",
+  "AVAYAYAT",
+  "Aarul Fashion",
+  "Ayaany",
+  "arangya",
+  "Avishya",
+  "ASHISH PRINT",
+  "Antheaa",
+  "Anokhi Attire",
+  "Akiko",
+  "ADR CHIKAN",
+  "A&K",
+  "Aralia",
+  "ANAAB",
+  "AKS",
+  "AGARU",
+  "AADIKALA",
+  "Azira",
+  "AURAARC",
+  "Anushansa",
+  "Anastay Clothing",
+  "AMIRAS INDIA",
+  "AKSHADEEP",
+];
 const bundleOptions = ["Private Label", "Bulk Supply", "Export Ready", "Custom Sourcing"];
 const countryOptions = ["India", "Custom Sourcing", "Export Ready"];
 const priceOptions = ["Under Rs. 500", "Rs. 500 - Rs. 999", "Rs. 1000+"];
+const sidebarCategoryCounts: Record<string, number> = {
+  "Women officewear": 5,
+  "Tunic sets": 2,
+  "Seasonal collections": 8,
+  "Kurtis and ethnic wear": 5,
+  Sarees: 5,
+  "Co-ord sets": 5,
+};
+const sidebarBrandCounts: Record<string, number> = {
+  "Lotus Impex": 167,
+  "Private Label": 163,
+  "Bulk Supply": 159,
+  "Export Ready": 155,
+};
+const sidebarColorCounts: Record<string, number> = {
+  Blue: 167,
+  Black: 164,
+  White: 161,
+  Pink: 158,
+  Green: 155,
+  "Off White": 152,
+  Maroon: 149,
+  Red: 146,
+};
 const colorOptions = [
   { label: "Blue", className: "bg-blue-500" },
   { label: "Black", className: "bg-neutral-900" },
-  { label: "Green", className: "bg-green-600" },
   { label: "White", className: "bg-white border border-black/20" },
   { label: "Pink", className: "bg-pink-400" },
-  { label: "Yellow", className: "bg-yellow-400" },
+  { label: "Green", className: "bg-green-600" },
+  { label: "Off White", className: "bg-[#f6f4ee] border border-black/20" },
+  { label: "Maroon", className: "bg-rose-800" },
   { label: "Red", className: "bg-red-500" },
+  { label: "Navy Blue", className: "bg-[#20284f]" },
+  { label: "Yellow", className: "bg-yellow-400" },
+  { label: "Olive", className: "bg-[#6b7f3b]" },
+  { label: "Mustard", className: "bg-[#d59a23]" },
   { label: "Brown", className: "bg-amber-800" },
+  { label: "Purple", className: "bg-purple-700" },
+  { label: "Teal", className: "bg-teal-600" },
+  { label: "Magenta", className: "bg-fuchsia-600" },
+  { label: "Turquoise Blue", className: "bg-cyan-400" },
+  { label: "Sea Green", className: "bg-emerald-700" },
+  { label: "Orange", className: "bg-orange-500" },
+  { label: "Lime Green", className: "bg-lime-500" },
+  { label: "Peach", className: "bg-orange-200" },
+  { label: "Grey", className: "bg-gray-400" },
+  { label: "Burgundy", className: "bg-[#7b2334]" },
+  { label: "Beige", className: "bg-[#e7dfcf]" },
 ];
-const sizeOptions = ["XS", "S", "M", "L", "XL", "XXL", "Custom"];
+const sizeOptions = [
+  "3XS",
+  "XXS",
+  "XS",
+  "XS/S",
+  "S",
+  "S/M",
+  "M",
+  "M/L",
+  "L",
+  "L/XL",
+  "XL",
+  "XL/XXL",
+  "XXL",
+  "3XL",
+  "4XL",
+  "5XL",
+  "6XL",
+  "7XL",
+  "8XL",
+  "9XL",
+  "10XL",
+  "11XL",
+  "12XL",
+  "13XL",
+  "14XL",
+  "15XL",
+  "5-6Y",
+  "7-8Y",
+  "9-10Y",
+  "16-17Y",
+  "24",
+  "25",
+  "28",
+  "31",
+  "34",
+  "39",
+  "40",
+  "42",
+  "44",
+  "Onesize",
+  "34/40",
+  "34/42",
+  "34/44",
+  "34/45",
+  "34/47",
+  "34/49",
+  "34/55",
+  "34/56",
+  "34/57",
+  "36/32",
+  "36/40",
+  "36/45",
+  "36/49",
+  "36/55",
+  "36/57",
+  "38/40",
+  "38/49",
+  "38/55",
+  "38/57",
+  "40/32",
+  "40/40",
+  "40/49",
+  "40/55",
+  "40/57",
+  "42/32",
+  "42/40",
+  "42/42",
+  "42/44",
+  "42/49",
+  "42/55",
+  "42/57",
+  "44/32",
+  "44/40",
+  "44/44",
+  "44/49",
+  "46/40",
+  "46/47",
+  "46/48",
+  "50/52",
+  "54/56",
+  "58/60",
+  "Customise",
+];
 const genderOptions = ["Women", "Men", "Girls", "Boys"];
+const sortOptions = [
+  { label: "Recommended", value: "recommended" },
+  { label: "What's New", value: "new" },
+  { label: "Popularity", value: "popularity" },
+  { label: "Better Discount", value: "discount" },
+  { label: "Price: High to Low", value: "price-high" },
+  { label: "Price: Low to High", value: "price-low" },
+  { label: "Customer Rating", value: "rating" },
+  { label: "Name", value: "name" },
+];
+const moreTopFilterOptions = {
+  Fabrics: ["Cotton", "Rayon", "Viscose", "Silk Blend", "Georgette"],
+  "Main Trend": ["Ethnic Prints", "Festive", "Daily", "Fusion", "Pastel"],
+  Neck: ["Round Neck", "V-Neck", "Mandarin Collar", "Keyhole Neck"],
+  "Net Quantity Unit": ["Piece", "Set", "Pack"],
+  "Number of Pockets": ["No Pocket", "One Pocket", "Two Pockets"],
+  Occasions: ["Daily", "Festive", "Office Wear", "Party", "Wedding"],
+  Patterns: ["Printed", "Solid", "Embroidered", "Striped", "Floral"],
+  Personalization: ["Custom Label", "Custom Tag", "Private Label"],
+  "Print or Pattern Types": ["Floral", "Geometric", "Abstract", "Paisley"],
+  Rating: ["4.5 and above", "4 and above", "3.5 and above"],
+  Shape: ["A-Line", "Straight", "Regular", "Fit and Flare"],
+  "Sleeve Length": ["Sleeveless", "Short Sleeves", "Three-Quarter Sleeves", "Long Sleeves"],
+  Sustainable: ["Sustainable", "Organic Cotton", "Recycled Fabric"],
+  Technique: ["Printed", "Woven", "Embroidered", "Dyed"],
+  Theme: ["Classic", "Modern", "Wedding", "Casual"],
+  "Theme 1": ["Ethnic", "Office", "Daily", "Premium"],
+  "Wash Care": ["Machine Wash", "Hand Wash", "Dry Clean"],
+  "Weave Type": ["Knitted", "Woven", "Jacquard", "Plain"],
+};
+type MoreTopFilterName = keyof typeof moreTopFilterOptions;
 const womenCatalogueHref = "/catalogues/zeriatex-ss-2021-fashion-catalogue.pdf";
 
 function getDefaultGenderFilter(categorySlug: string, storeMode: boolean) {
@@ -124,14 +367,33 @@ export default function ProductCategoryClient({
   const [countryFilters, setCountryFilters] = useState<string[]>([]);
   const [priceFilters, setPriceFilters] = useState<string[]>([]);
   const [colorFilters, setColorFilters] = useState<string[]>([]);
+  const [colorExpanded, setColorExpanded] = useState(false);
+  const [brandSidebarSearch, setBrandSidebarSearch] = useState("");
+  const [brandSearchOpen, setBrandSearchOpen] = useState(false);
+  const [colorSidebarSearch, setColorSidebarSearch] = useState("");
   const [sizeFilters, setSizeFilters] = useState<string[]>([]);
   const [openTopFilter, setOpenTopFilter] = useState<string | null>(null);
+  const [topMoreOpen, setTopMoreOpen] = useState(false);
+  const [moreTopFilters, setMoreTopFilters] = useState<
+    Record<MoreTopFilterName, string[]>
+  >(() =>
+    Object.keys(moreTopFilterOptions).reduce(
+      (filters, key) => ({
+        ...filters,
+        [key]: [],
+      }),
+      {} as Record<MoreTopFilterName, string[]>
+    )
+  );
   const [sort, setSort] = useState("recommended");
+  const [sortOpen, setSortOpen] = useState(false);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [mobileSortOpen, setMobileSortOpen] = useState(false);
+  const [brandPanelOpen, setBrandPanelOpen] = useState(false);
   const [pincodePromptOpen, setPincodePromptOpen] = useState(false);
   const [pincode, setPincode] = useState("");
   const [deliveryPincode, setDeliveryPincode] = useState("");
+  const topFilterBarRef = useRef<HTMLElement | null>(null);
   const hasWomenCatalogue = !storeMode && category.slug === "ladies-garments";
 
   useEffect(() => {
@@ -147,13 +409,49 @@ export default function ProductCategoryClient({
     setCountryFilters([]);
     setPriceFilters([]);
     setColorFilters([]);
+    setBrandSidebarSearch("");
+    setBrandSearchOpen(false);
+    setColorSidebarSearch("");
     setSizeFilters([]);
+    setTopMoreOpen(false);
+    setMoreTopFilters(
+      Object.keys(moreTopFilterOptions).reduce(
+        (filters, key) => ({
+          ...filters,
+          [key]: [],
+        }),
+        {} as Record<MoreTopFilterName, string[]>
+      )
+    );
     setOpenTopFilter(null);
     setMobileFilterOpen(false);
     setMobileSortOpen(false);
     setPincodePromptOpen(false);
     setSort("recommended");
+    setSortOpen(false);
   }, [category.slug, defaultGenderFilter, queryGender, queryType]);
+
+  useEffect(() => {
+    if (!openTopFilter && !sortOpen) {
+      return;
+    }
+
+    function handlePointerDown(event: PointerEvent) {
+      const target = event.target;
+      if (
+        target instanceof Node &&
+        topFilterBarRef.current?.contains(target)
+      ) {
+        return;
+      }
+
+      setOpenTopFilter(null);
+      setSortOpen(false);
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [openTopFilter, sortOpen]);
 
   const hasActiveFilters =
     search.trim().length > 0 ||
@@ -164,7 +462,8 @@ export default function ProductCategoryClient({
     countryFilters.length > 0 ||
     priceFilters.length > 0 ||
     colorFilters.length > 0 ||
-    sizeFilters.length > 0;
+    sizeFilters.length > 0 ||
+    Object.values(moreTopFilters).some((values) => values.length > 0);
 
   const sourceProducts = useMemo(
     () =>
@@ -266,12 +565,39 @@ export default function ProductCategoryClient({
       );
     }
 
+    if (sort === "price-high") {
+      result = [...result].sort(
+        (a, b) =>
+          getProductMeta(b, sourceProducts.indexOf(b)).price -
+          getProductMeta(a, sourceProducts.indexOf(a)).price
+      );
+    }
+
     if (sort === "discount") {
       result = [...result].sort(
         (a, b) =>
           getProductMeta(b, sourceProducts.indexOf(b)).discount -
           getProductMeta(a, sourceProducts.indexOf(a)).discount
       );
+    }
+
+    if (sort === "rating") {
+      result = [...result].sort(
+        (a, b) =>
+          (4 + (sourceProducts.indexOf(b) % 10) / 10) -
+          (4 + (sourceProducts.indexOf(a) % 10) / 10)
+      );
+    }
+
+    if (sort === "popularity") {
+      result = [...result].sort(
+        (a, b) =>
+          sourceProducts.indexOf(b) * 17 - sourceProducts.indexOf(a) * 17
+      );
+    }
+
+    if (sort === "new") {
+      result = [...result].reverse();
     }
 
     return result;
@@ -298,6 +624,7 @@ export default function ProductCategoryClient({
     ...priceFilters,
     ...colorFilters,
     ...sizeFilters,
+    ...Object.values(moreTopFilters).flat(),
   ];
 
   const clearFilters = () => {
@@ -309,8 +636,22 @@ export default function ProductCategoryClient({
     setCountryFilters([]);
     setPriceFilters([]);
     setColorFilters([]);
+    setBrandSidebarSearch("");
+    setBrandSearchOpen(false);
+    setColorSidebarSearch("");
     setSizeFilters([]);
+    setTopMoreOpen(false);
+    setMoreTopFilters(
+      Object.keys(moreTopFilterOptions).reduce(
+        (filters, key) => ({
+          ...filters,
+          [key]: [],
+        }),
+        {} as Record<MoreTopFilterName, string[]>
+      )
+    );
     setOpenTopFilter(null);
+    setSortOpen(false);
     setMobileFilterOpen(false);
     setMobileSortOpen(false);
   };
@@ -376,7 +717,7 @@ export default function ProductCategoryClient({
 
   return (
     <main className="bg-white pb-16 pt-20 text-[#111827] sm:pt-20 lg:pb-0 xl:pt-24">
-      <section className="hidden bg-white px-5 py-5 sm:px-8 lg:block lg:px-10">
+      <section className="hidden bg-white px-5 py-2 sm:px-8 lg:block lg:px-10">
         <div className="mx-auto max-w-[1800px]">
           <div className="flex flex-wrap items-center gap-2 text-sm text-[#282c3f]">
             <Link href="/" className="hover:text-black">
@@ -387,44 +728,29 @@ export default function ProductCategoryClient({
               <span className="font-black text-black">Lotus Fashion Store</span>
             ) : (
               <>
-                <span>Clothing</span>
+                <Link href="/products" className="hover:text-black">
+                  Clothing
+                </Link>
                 <span>/</span>
                 <span className="font-black text-black">{category.title}</span>
               </>
             )}
           </div>
-
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-            <h1 className="text-2xl font-black leading-tight text-[#282c3f]">
-              {storeMode ? "Lotus Fashion Store" : category.title}{" "}
-              <span className="font-normal text-black/45">
-                - {filteredProducts.length} items
-              </span>
-            </h1>
-
-            {hasWomenCatalogue ? (
-              <Link
-                href={womenCatalogueHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center justify-center bg-black px-5 text-xs font-black uppercase tracking-[0.14em] text-white transition hover:bg-[#c9a16b] hover:text-black"
-              >
-                View Catalogue
-              </Link>
-            ) : null}
-          </div>
         </div>
       </section>
 
-      <section className="sticky top-16 z-50 hidden border-b border-black/10 bg-white px-5 py-3 sm:top-20 sm:px-8 lg:block lg:px-10 xl:top-24">
-        <div className="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-4">
+      <section
+        ref={topFilterBarRef}
+        className="sticky top-16 z-50 hidden border-b border-[#e9e9ed] bg-white px-5 py-0 sm:top-20 sm:px-8 lg:block lg:px-10 xl:top-24"
+      >
+        <div className="mx-auto flex max-w-[1800px] items-start justify-between gap-4 py-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
             <p className="text-base font-black uppercase text-black">Filters</p>
             <button
               type="button"
               onClick={clearFilters}
               disabled={!hasActiveFilters}
-              className="text-xs font-black uppercase tracking-[0.08em] text-[#c9a16b] disabled:text-black/25"
+              className="text-xs font-black uppercase tracking-[0.08em] text-[#D4AF36] disabled:text-[#D4AF36]/45"
             >
               Clear All
             </button>
@@ -451,28 +777,88 @@ export default function ProductCategoryClient({
               }
               onChange={setCountryFilters}
             />
-            <TopFilterMenu
-              label="Size"
-              options={sizeOptions}
-              values={sizeFilters}
-              open={openTopFilter === "Size"}
-              onToggle={() =>
-                setOpenTopFilter(openTopFilter === "Size" ? null : "Size")
-              }
-              onChange={setSizeFilters}
-            />
-            <TopFilterMenu
-              label="Color Family"
-              options={colorOptions.map((option) => option.label)}
-              values={colorFilters}
-              open={openTopFilter === "Color Family"}
-              onToggle={() =>
-                setOpenTopFilter(
-                  openTopFilter === "Color Family" ? null : "Color Family"
-                )
-              }
-              onChange={setColorFilters}
-            />
+
+            {topMoreOpen ? (
+              <>
+                {(Object.keys(moreTopFilterOptions) as MoreTopFilterName[]).map(
+                  (filterName) => (
+                    <TopFilterMenu
+                      key={filterName}
+                      label={filterName}
+                      options={moreTopFilterOptions[filterName]}
+                      values={moreTopFilters[filterName]}
+                      open={openTopFilter === filterName}
+                      onToggle={() =>
+                        setOpenTopFilter(
+                          openTopFilter === filterName ? null : filterName
+                        )
+                      }
+                      onChange={(nextValues) =>
+                        setMoreTopFilters((filters) => ({
+                          ...filters,
+                          [filterName]: nextValues,
+                        }))
+                      }
+                    />
+                  )
+                )}
+                <TopFilterMenu
+                  label="Size"
+                  options={sizeOptions}
+                  values={sizeFilters}
+                  open={openTopFilter === "Size"}
+                  onToggle={() =>
+                    setOpenTopFilter(openTopFilter === "Size" ? null : "Size")
+                  }
+                  onChange={setSizeFilters}
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTopMoreOpen(false);
+                    setOpenTopFilter(null);
+                  }}
+                  className="text-sm font-black text-[#D4AF36] transition hover:text-[#b88f21]"
+                >
+                  Show less
+                </button>
+              </>
+            ) : (
+              <>
+                <TopFilterMenu
+                  label="Size"
+                  options={sizeOptions}
+                  values={sizeFilters}
+                  open={openTopFilter === "Size"}
+                  onToggle={() =>
+                    setOpenTopFilter(openTopFilter === "Size" ? null : "Size")
+                  }
+                  onChange={setSizeFilters}
+                />
+                <TopFilterMenu
+                  label="Color Family"
+                  options={colorOptions.map((option) => option.label)}
+                  values={colorFilters}
+                  open={openTopFilter === "Color Family"}
+                  onToggle={() =>
+                    setOpenTopFilter(
+                      openTopFilter === "Color Family" ? null : "Color Family"
+                    )
+                  }
+                  onChange={setColorFilters}
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTopMoreOpen(true);
+                    setOpenTopFilter(null);
+                  }}
+                  className="text-sm font-black text-[#282c3f] transition hover:text-[#D4AF36]"
+                >
+                  + 14 more
+                </button>
+              </>
+            )}
 
             {["Bundles", "Country of Origin", "Size", "Color Family"].map(
               (item) => (
@@ -485,22 +871,55 @@ export default function ProductCategoryClient({
                 </button>
               )
             )}
+
           </div>
 
-          <select
-            value={sort}
-            onChange={(event) => setSort(event.target.value)}
-            className="min-w-[240px] border border-black/15 bg-white px-4 py-3 text-sm font-bold outline-none"
+          <div
+            className="relative hidden shrink-0 md:block"
+            onMouseEnter={() => setSortOpen(true)}
+            onMouseLeave={() => setSortOpen(false)}
           >
-            <option value="recommended">Sort by : Recommended</option>
-            <option value="price-low">Sort by : Price Low to High</option>
-            <option value="discount">Sort by : Better Discount</option>
-            <option value="name">Sort by : Name</option>
-          </select>
+            <button
+              type="button"
+              className="flex h-8 w-[255px] items-center justify-between border border-[#d4d5d9] bg-white px-3 text-sm text-[#282c3f]"
+            >
+              <span>
+                Sort by :{" "}
+                <span className="font-black">
+                  {sortOptions.find((option) => option.value === sort)?.label ||
+                    "Recommended"}
+                </span>
+              </span>
+
+              <DropdownChevron
+                className={`size-4 text-[#94969f] transition ${
+                  sortOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {sortOpen && (
+              <div className="absolute right-0 top-full z-50 w-[190px] border border-[#d4d5d9] bg-white py-1 shadow-xl">
+                {sortOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => {
+                      setSort(option.value);
+                      setSortOpen(false);
+                    }}
+                    className="flex w-full items-center px-3 py-1.5 text-left text-xs font-medium text-[#282c3f] hover:bg-gray-50"
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         {activeChips.length > 0 ? (
-          <div className="mx-auto mt-3 flex max-w-[1800px] flex-wrap gap-2">
+          <div className="mx-auto mt-1 flex max-w-[1800px] flex-wrap gap-2 pb-1">
             {activeChips.map((chip) => (
               <button
                 key={chip}
@@ -514,8 +933,17 @@ export default function ProductCategoryClient({
                   setPriceFilters((values) => values.filter((v) => v !== chip));
                   setColorFilters((values) => values.filter((v) => v !== chip));
                   setSizeFilters((values) => values.filter((v) => v !== chip));
+                  setMoreTopFilters((filters) =>
+                    Object.entries(filters).reduce(
+                      (nextFilters, [key, filterValues]) => ({
+                        ...nextFilters,
+                        [key]: filterValues.filter((v) => v !== chip),
+                      }),
+                      {} as Record<MoreTopFilterName, string[]>
+                    )
+                  );
                 }}
-                className="rounded-full border border-black/15 px-3 py-1.5 text-xs text-[#282c3f]"
+                className="rounded-full border border-black/15 px-3 py-1 text-xs leading-none text-[#282c3f]"
               >
                 {chip} <span className="ml-1 text-black/45">×</span>
               </button>
@@ -523,40 +951,11 @@ export default function ProductCategoryClient({
           </div>
         ) : null}
       </section>
-
-      <section className="mx-auto grid max-w-[1800px] lg:grid-cols-[310px_1fr]">
-        <aside className="hidden border-r border-black/10 bg-white lg:block">
-          <form onSubmit={submitSearch} className="border-b border-black/10 p-5">
-            <input
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search products"
-              className="w-full rounded-full border border-black/15 bg-[#f5f5f6] px-4 py-3 text-sm font-semibold outline-none focus:border-black"
-            />
-          </form>
-
-          <div className="border-b border-black/10 p-5">
-            {genderOptions.map((option) => (
-              <label
-                key={option}
-                className="mb-3 flex cursor-pointer items-center gap-3 text-sm font-black text-[#282c3f]"
-              >
-                <input
-                  type="checkbox"
-                  checked={genderFilters.includes(option)}
-                  onChange={() =>
-                    router.push(getGenderHref(option))
-                  }
-                  className="size-4 accent-[#c9a16b]"
-                />
-                <span>{option}</span>
-              </label>
-            ))}
-          </div>
-
+      <section className="mx-auto grid max-w-[1800px] lg:grid-cols-[280px_1fr]">
+        <aside className="hidden border-r border-[#e9e9ed] bg-white lg:block">
           {storeMode ? (
-            <div className="border-b border-black/10 p-5">
-              <p className="mb-4 text-sm font-black uppercase text-black">
+            <div className="border-b border-[#e9e9ed] px-7 py-5">
+              <p className="mb-4 text-sm font-black uppercase text-[#282c3f]">
                 Departments
               </p>
               <Link
@@ -585,20 +984,30 @@ export default function ProductCategoryClient({
             </div>
           ) : null}
 
-          <div className="border-b border-black/10 p-5">
-            <p className="mb-4 text-sm font-black uppercase text-black">
+          <div className="border-b border-[#e9e9ed] px-4 py-2">
+            <p className="mb-2 text-xs font-black uppercase text-[#282c3f]">
               Categories
             </p>
-            {productTypes.map((item) => {
-              const count = allProducts.filter(
-                (product) => product.type === item
-              ).length;
+            {(category.slug === "ladies-garments"
+              ? [
+                  "Women officewear",
+                  "Tunic sets",
+                  "Seasonal collections",
+                  "Kurtis and ethnic wear",
+                  "Sarees",
+                  "Co-ord sets",
+                ]
+              : productTypes.slice(0, 6)
+            ).map((item) => {
+              const count =
+                sidebarCategoryCounts[item] ??
+                allProducts.filter((product) => product.type === item).length;
               const active = typeFilters.includes(item);
 
               return (
                 <label
                   key={item}
-                  className="mb-3 flex cursor-pointer items-center gap-3 text-sm font-semibold text-black/80"
+                  className="mb-0.5 flex min-h-5 cursor-pointer items-center gap-2 text-xs font-medium text-[#282c3f]"
                 >
                   <input
                     type="checkbox"
@@ -606,10 +1015,10 @@ export default function ProductCategoryClient({
                     onChange={() =>
                       setTypeFilters((values) => toggleValue(values, item))
                     }
-                    className="size-4 accent-[#c9a16b]"
+                    className="size-3.5 rounded-none border-[#c3c6d0] accent-[#D4AF36]"
                   />
                   <span>{item}</span>
-                  <span className="text-xs text-black/35">({count})</span>
+                  <span className="text-xs text-[#94969f]">({count})</span>
                 </label>
               );
             })}
@@ -621,6 +1030,11 @@ export default function ProductCategoryClient({
             values={brandFilters}
             onChange={setBrandFilters}
             total={allProducts.length}
+            onMore={() => setBrandPanelOpen(true)}
+            searchOpen={brandSearchOpen}
+            searchValue={brandSidebarSearch}
+            onSearchChange={setBrandSidebarSearch}
+            onSearchToggle={() => setBrandSearchOpen((value) => !value)}
           />
           <FilterGroup
             title="Price"
@@ -628,13 +1042,42 @@ export default function ProductCategoryClient({
             values={priceFilters}
             onChange={setPriceFilters}
             total={allProducts.length}
+            variant="price"
           />
-          <div className="border-b border-black/10 p-5">
-            <p className="mb-4 text-sm font-black uppercase text-black">Color</p>
-            {colorOptions.map((option, index) => (
+          <div className="border-b border-[#e9e9ed] px-4 py-2">
+            <div className="mb-2 flex items-center justify-between">
+              <p className="text-xs font-black uppercase text-[#282c3f]">Color</p>
+            </div>
+            <div className="mb-1.5 flex min-h-7 items-center justify-between rounded-full bg-[#f5f5f6] px-3 text-xs font-medium text-[#7e818c]">
+              <input
+                value={colorSidebarSearch}
+                onChange={(event) => setColorSidebarSearch(event.target.value)}
+                placeholder="Search for Color"
+                className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-[#7e818c]"
+              />
+              <button
+                type="button"
+                onClick={() => setColorSidebarSearch("")}
+                className="text-xl leading-none text-[#535766]"
+                aria-label="Clear color search"
+              >
+                x
+              </button>
+            </div>
+            {(colorSidebarSearch.trim()
+              ? colorOptions
+              : colorExpanded
+                ? colorOptions
+                : colorOptions.slice(0, 8))
+              .filter((option) =>
+                option.label
+                  .toLowerCase()
+                  .includes(colorSidebarSearch.trim().toLowerCase())
+              )
+              .map((option, index) => (
               <label
                 key={option.label}
-                className="mb-3 flex cursor-pointer items-center gap-3 text-sm font-semibold text-black/75"
+              className="mb-0.5 flex min-h-5 cursor-pointer items-center gap-2 text-xs font-medium text-[#282c3f]"
               >
                 <input
                   type="checkbox"
@@ -644,26 +1087,55 @@ export default function ProductCategoryClient({
                       toggleValue(values, option.label)
                     )
                   }
-                  className="size-4 accent-[#c9a16b]"
+                  className="size-3.5 rounded-none border-[#c3c6d0] accent-[#D4AF36]"
                 />
-                <span className={`size-4 rounded-full ${option.className}`} />
+                <span className={`size-3.5 rounded-full ${option.className}`} />
                 <span>{option.label}</span>
-                <span className="text-xs text-black/35">
-                  ({Math.max(8, allProducts.length - index * 3)})
+                <span className="text-xs text-[#94969f]">
+                  ({sidebarColorCounts[option.label] ??
+                    Math.max(8, allProducts.length - index * 3)})
                 </span>
               </label>
             ))}
+            <button
+              type="button"
+              onClick={() => setColorExpanded((value) => !value)}
+              className="mt-0.5 pl-6 text-xs font-medium text-[#D4AF36]"
+            >
+              {colorExpanded ? "Show less" : "+ 41 more"}
+            </button>
           </div>
-          <FilterGroup
-            title="Size"
-            options={sizeOptions}
-            values={sizeFilters}
-            onChange={setSizeFilters}
-            total={allProducts.length}
-          />
+          <div className="border-b border-[#e9e9ed] px-4 py-2">
+            <p className="mb-2 text-xs font-black uppercase text-[#282c3f]">
+              Discount Range
+            </p>
+            {[
+              "10% and above",
+              "20% and above",
+              "30% and above",
+              "40% and above",
+              "50% and above",
+              "60% and above",
+              "70% and above",
+              "80% and above",
+              "90% and above",
+            ].map((option) => (
+              <label
+                key={option}
+                className="mb-0.5 flex min-h-5 cursor-pointer items-center gap-2 text-xs font-medium text-[#282c3f]"
+              >
+                <input
+                  type="radio"
+                  name="discount-range"
+                  className="size-3.5 accent-[#ff3f6c]"
+                />
+                <span>{option}</span>
+              </label>
+            ))}
+          </div>
         </aside>
 
-        <div className="min-w-0 bg-white px-0 py-0 lg:px-8 lg:py-7">
+        <div className="min-w-0 bg-white px-0 py-0 lg:px-7 lg:py-6">
           <section className="lg:hidden">
             <button
               type="button"
@@ -791,35 +1263,8 @@ export default function ProductCategoryClient({
             </section>
           ) : null}
 
-          <div className="mb-6 hidden flex-wrap gap-3 lg:flex">
-            {storeMode ? (
-              <Link
-                href="/products"
-                className="rounded-full border border-[#c9a16b] bg-[#c9a16b] px-4 py-2 text-sm font-black text-black transition hover:bg-black hover:text-white"
-              >
-                All Categories
-              </Link>
-            ) : (
-              <Link
-                href="/products"
-                className="rounded-full border border-black/15 px-4 py-2 text-sm font-semibold text-black/70 transition hover:border-[#c9a16b] hover:text-[#c9a16b]"
-              >
-                All Categories
-              </Link>
-            )}
-            {(storeMode ? allCategories : [category]).map((item) => (
-              <Link
-                key={item.slug}
-                href={`/products/${item.slug}`}
-                className="rounded-full border border-black/15 px-4 py-2 text-sm font-semibold text-black/70 transition hover:border-[#c9a16b] hover:text-[#c9a16b]"
-              >
-                {item.title}
-              </Link>
-            ))}
-          </div>
-
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-2 items-start gap-x-3 gap-y-8 px-3 pb-4 pt-0 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 lg:px-0 lg:py-0 2xl:grid-cols-5">
+            <div className="grid grid-cols-2 items-start gap-x-4 gap-y-3 px-3 pb-4 pt-0 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-5 lg:px-0 lg:py-0">
               {filteredProducts.map((product, index) => (
                 <CatalogProductCard
                   key={product.slug}
@@ -839,6 +1284,15 @@ export default function ProductCategoryClient({
           )}
         </div>
       </section>
+
+      {brandPanelOpen ? (
+        <BrandMorePanel
+          brands={expandedBrandOptions}
+          values={brandFilters}
+          onChange={setBrandFilters}
+          onClose={() => setBrandPanelOpen(false)}
+        />
+      ) : null}
 
       <div className="fixed inset-x-0 bottom-0 z-[105] grid grid-cols-2 border-t border-black/10 bg-white lg:hidden">
         <button
@@ -870,39 +1324,36 @@ export default function ProductCategoryClient({
             aria-label="Close sort options"
             onClick={() => setMobileSortOpen(false)}
           />
-          <div className="absolute inset-x-0 bottom-0 bg-white p-5 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between">
-              <p className="text-base font-black uppercase text-black">Sort By</p>
-              <button
-                type="button"
-                onClick={() => setMobileSortOpen(false)}
-                className="text-2xl leading-none text-black/55"
-              >
-                x
-              </button>
-            </div>
-            {[
-              ["recommended", "Recommended"],
-              ["price-low", "Price Low to High"],
-              ["discount", "Better Discount"],
-              ["name", "Name"],
-            ].map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => {
-                  setSort(value);
-                  setMobileSortOpen(false);
-                }}
-                className={`flex min-h-12 w-full items-center justify-between border-b border-black/10 text-left text-sm font-bold ${
-                  sort === value ? "text-[#c9a16b]" : "text-[#282c3f]"
-                }`}
-              >
-                {label}
-                {sort === value ? <span>✓</span> : null}
-              </button>
-            ))}
-          </div>
+        <div className="group relative hidden lg:block">
+  <button
+    type="button"
+    className="flex h-10 items-center gap-2 border border-black/20 bg-white px-4 text-sm font-bold text-[#282c3f]"
+  >
+    Recommended
+    <span>⌄</span>
+  </button>
+
+  <div className="invisible absolute right-0 top-full z-50 w-60 bg-white shadow-xl opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+    {[
+      ["recommended", "Recommended"],
+      ["price-low", "Price Low to High"],
+      ["discount", "Better Discount"],
+      ["name", "Name"],
+    ].map(([value, label]) => (
+      <button
+        key={value}
+        type="button"
+        onClick={() => setSort(value)}
+        className={`flex min-h-12 w-full items-center justify-between border-b border-black/7 px-4 text-left text-sm font-bold hover:bg-gray-100 ${
+          sort === value ? "text-[#c9a16b]" : "text-[#282c3f]"
+        }`}
+      >
+        {label}
+        {sort === value ? <span>✓</span> : null}
+      </button>
+    ))}
+  </div>
+</div>
         </div>
       ) : null}
 
@@ -967,7 +1418,7 @@ export default function ProductCategoryClient({
                 type="button"
                 onClick={clearFilters}
                 disabled={!hasActiveFilters}
-                className="text-xs font-black uppercase tracking-[0.08em] text-[#c9a16b] disabled:text-black/25"
+                className="text-xs font-black uppercase tracking-[0.08em] text-[#D4AF36] disabled:text-[#D4AF36]/45"
               >
                 Clear All
               </button>
@@ -1074,6 +1525,10 @@ export default function ProductCategoryClient({
               values={brandFilters}
               onChange={setBrandFilters}
               total={allProducts.length}
+              onMore={() => {
+                setMobileFilterOpen(false);
+                setBrandPanelOpen(true);
+              }}
             />
             <FilterGroup
               title="Price"
@@ -1081,6 +1536,7 @@ export default function ProductCategoryClient({
               values={priceFilters}
               onChange={setPriceFilters}
               total={allProducts.length}
+              variant="price"
             />
             <div className="border-b border-black/10 p-5">
               <p className="mb-4 text-sm font-black uppercase text-black">Color</p>
@@ -1142,33 +1598,302 @@ function FilterGroup({
   values,
   onChange,
   total,
+  variant = "default",
+  onMore,
+  searchOpen = false,
+  searchValue = "",
+  onSearchChange,
+  onSearchToggle,
 }: {
   title: string;
   options: string[];
   values: string[];
   onChange: (values: string[]) => void;
   total: number;
+  variant?: "default" | "price";
+  onMore?: () => void;
+  searchOpen?: boolean;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
+  onSearchToggle?: () => void;
 }) {
+  const [priceLimit, setPriceLimit] = useState(6000);
+
+  if (variant === "price") {
+    const minPrice = 100;
+    const maxPrice = 10100;
+    const progress =
+      ((priceLimit - minPrice) / (maxPrice - minPrice)) * 100;
+
+    return (
+      <div className="border-b border-[#e9e9ed] px-4 py-2">
+        <p className="mb-2 text-xs font-black uppercase text-[#282c3f]">{title}</p>
+        <div className="pb-1 pt-0.5">
+          <div className="relative h-5">
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-1/2 z-10 size-3 -translate-y-1/2 rounded-full border-2 border-[#D4AF36] bg-white"
+            />
+            <input
+              type="range"
+              min={minPrice}
+              max={maxPrice}
+              step={100}
+              value={priceLimit}
+              onChange={(event) => {
+                const nextValue = Number(event.target.value);
+                setPriceLimit(nextValue);
+                if (nextValue < 500) {
+                  onChange(["Under Rs. 500"]);
+                } else if (nextValue < 1000) {
+                  onChange(["Rs. 500 - Rs. 999"]);
+                } else {
+                  onChange(["Rs. 1000+"]);
+                }
+              }}
+              className="myntra-price-range absolute inset-x-0 top-1/2 z-20 h-6 w-full -translate-y-1/2 cursor-pointer"
+              style={
+                {
+                  "--price-progress": `${progress}%`,
+                } as CSSProperties
+              }
+              aria-label="Select maximum price"
+            />
+          </div>
+          <p className="mt-1.5 text-xs font-black text-black">
+            &#8377;100 - &#8377;{priceLimit.toLocaleString("en-IN")}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const visibleOptions = options.filter((option) =>
+    option.toLowerCase().includes(searchValue.trim().toLowerCase())
+  );
+
   return (
-    <div className="border-b border-black/10 p-5">
-      <p className="mb-4 text-sm font-black uppercase text-black">{title}</p>
-      {options.map((option, index) => (
+    <div className="border-b border-[#e9e9ed] px-4 py-2">
+      <div className="mb-2 flex items-center justify-between">
+        <p className="text-xs font-black uppercase text-[#282c3f]">{title}</p>
+        {title === "Brand" ? (
+          <button
+            type="button"
+            onClick={onSearchToggle}
+            className="grid size-6 place-items-center rounded-full bg-[#f5f5f6] text-[#535766]"
+            aria-label="Search brand"
+          >
+            <SidebarSearchIcon />
+          </button>
+        ) : null}
+      </div>
+      {searchOpen ? (
+        <div className="mb-2 flex min-h-7 items-center rounded-full bg-[#f5f5f6] px-3 text-xs font-medium text-[#7e818c]">
+          <input
+            value={searchValue}
+            onChange={(event) => onSearchChange?.(event.target.value)}
+            placeholder="Search Brand"
+            className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-[#7e818c]"
+          />
+          <button
+            type="button"
+            onClick={() => onSearchChange?.("")}
+            className="text-xl leading-none text-[#535766]"
+            aria-label="Clear brand search"
+          >
+            x
+          </button>
+        </div>
+      ) : null}
+      {visibleOptions.map((option, index) => (
         <label
           key={option}
-          className="mb-3 flex cursor-pointer items-center gap-3 text-sm font-semibold text-black/75"
+          className="mb-0.5 flex min-h-5 cursor-pointer items-center gap-2 text-xs font-medium text-[#282c3f]"
         >
           <input
             type="checkbox"
             checked={values.includes(option)}
             onChange={() => onChange(toggleValue(values, option))}
-            className="size-4 accent-[#c9a16b]"
+            className={`size-3.5 rounded-none border-[#c3c6d0] ${
+              title === "Brand" ? "accent-[#D4AF36]" : "accent-[#ff3f6c]"
+            }`}
           />
           <span>{option}</span>
-          <span className="text-xs text-black/35">
-            ({Math.max(7, total - index * 4)})
+          <span className="text-xs text-[#94969f]">
+            ({title === "Brand"
+              ? sidebarBrandCounts[option] ?? Math.max(7, total - index * 4)
+              : Math.max(7, total - index * 4)})
           </span>
         </label>
       ))}
+      {title === "Brand" ? (
+        <button
+          type="button"
+          onClick={onMore}
+          className="mt-0.5 pl-6 text-xs font-medium text-[#D4AF36] transition hover:text-[#b58a00]"
+        >
+          + 1503 more
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+function SidebarSearchIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      className="size-4"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.8"
+    >
+      <circle cx="8.5" cy="8.5" r="5" />
+      <path d="m12.3 12.3 3.2 3.2" />
+    </svg>
+  );
+}
+
+function DropdownChevron({
+  className = "size-3.5",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.7"
+    >
+      <path d="m4 6 4 4 4-4" />
+    </svg>
+  );
+}
+
+function BrandMorePanel({
+  brands,
+  values,
+  onChange,
+  onClose,
+}: {
+  brands: string[];
+  values: string[];
+  onChange: (values: string[]) => void;
+  onClose: () => void;
+}) {
+  const [brandSearch, setBrandSearch] = useState("");
+  const alphabet = "#ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  const filteredBrands = brands.filter((brand) => {
+    const query = brandSearch.trim().toLowerCase();
+
+    if (!query) return true;
+    if (query === "#") return /^\d/.test(brand);
+    if (query.length === 1) return brand.toLowerCase().startsWith(query);
+
+    return brand.toLowerCase().includes(query);
+  });
+  const groupedBrands = filteredBrands.reduce<Record<string, string[]>>(
+    (groups, brand) => {
+      const key = /^\d/.test(brand) ? "#" : brand.charAt(0).toUpperCase();
+      groups[key] = [...(groups[key] || []), brand];
+      return groups;
+    },
+    {}
+  );
+  const groupKeys = Object.keys(groupedBrands).sort((a, b) => {
+    if (a === "#") return -1;
+    if (b === "#") return 1;
+    return a.localeCompare(b);
+  });
+
+  return (
+    <div className="fixed inset-0 z-[170] bg-black/20">
+      <button
+        type="button"
+        aria-label="Close brand list"
+        className="absolute inset-0 cursor-default"
+        onClick={onClose}
+      />
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-label="More brand filters"
+        className="absolute inset-x-3 top-20 max-h-[76vh] overflow-hidden border border-[#e9e9ed] bg-white shadow-2xl lg:left-[288px] lg:right-8 lg:top-24"
+      >
+        <div className="flex min-h-16 items-center gap-5 border-b border-[#e9e9ed] px-5">
+          <input
+            value={brandSearch}
+            onChange={(event) => setBrandSearch(event.target.value)}
+            placeholder="Search Brand"
+            className="h-8 w-[170px] border border-[#D4AF36] px-2 text-sm font-medium text-[#282c3f] outline-none focus:ring-2 focus:ring-[#D4AF36]/25"
+          />
+          <div className="hidden min-w-0 flex-1 items-center gap-4 overflow-x-auto text-sm font-black uppercase tracking-[0.14em] text-[#94969f] md:flex">
+            {alphabet.map((letter) => (
+              <button
+                key={letter}
+                type="button"
+                onClick={() => setBrandSearch(letter)}
+                className={`shrink-0 transition hover:text-[#D4AF36] ${
+                  brandSearch.toUpperCase() === letter ? "text-[#D4AF36]" : ""
+                }`}
+              >
+                {letter}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close brand list"
+            className="ml-auto text-3xl leading-none text-[#94969f] transition hover:text-[#D4AF36]"
+          >
+            x
+          </button>
+        </div>
+
+        <div className="max-h-[calc(76vh-64px)] overflow-auto px-5 py-4">
+          {groupKeys.length > 0 ? (
+            <div className="grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+              {groupKeys.map((groupKey) => (
+                <div key={groupKey} className="break-inside-avoid">
+                  <p className="mb-2 text-sm font-black uppercase text-[#282c3f]">
+                    {groupKey}
+                  </p>
+                  {groupedBrands[groupKey].map((brand, index) => (
+                    <label
+                      key={brand}
+                      className="mb-2 flex cursor-pointer items-center gap-3 text-sm font-medium text-[#282c3f]"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={values.includes(brand)}
+                        onChange={() => onChange(toggleValue(values, brand))}
+                        className="size-4 rounded-none border-[#c3c6d0] accent-[#D4AF36]"
+                      />
+                      <span className="truncate">{brand}</span>
+                      <span className="shrink-0 text-xs text-[#94969f]">
+                        ({Math.max(5, 1977 - index * 43 - groupKey.charCodeAt(0))})
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="py-12 text-center text-sm font-semibold text-[#535766]">
+              No brands found.
+            </p>
+          )}
+        </div>
+      </section>
     </div>
   );
 }
@@ -1188,41 +1913,67 @@ function TopFilterMenu({
   onToggle: () => void;
   onChange: (values: string[]) => void;
 }) {
+  const isSizeFilter = label === "Size";
+
   return (
     <div className="relative">
       <button
         type="button"
         onClick={onToggle}
-        className={`text-sm font-medium transition ${
-          values.length > 0 ? "text-[#c9a16b]" : "text-[#282c3f] hover:text-[#c9a16b]"
+        className={`inline-flex items-center gap-1.5 rounded-full py-1 text-sm font-medium leading-none transition ${
+          open
+            ? "bg-[#f5f5f6] text-[#D4AF36]"
+            : values.length > 0
+              ? "text-[#D4AF36]"
+              : "text-[#282c3f] hover:text-[#D4AF36]"
         }`}
       >
-        {label} <span className="text-black/35">v</span>
+        <span>{label}</span>
+        <DropdownChevron
+          className={`size-3 transition ${
+            open ? "rotate-180" : ""
+          } ${open || values.length > 0 ? "text-[#D4AF36]" : "text-[#b7b9c0]"}`}
+        />
       </button>
 
       {open ? (
-        <div className="absolute left-0 top-full z-40 mt-3 w-64 border border-black/10 bg-white p-4 shadow-2xl shadow-black/10">
+        <div
+          className={`absolute top-full z-40 mt-3 border border-[#e9e9ed] bg-white shadow-2xl shadow-black/10 ${
+            isSizeFilter
+              ? "left-1/2 max-h-[360px] w-[min(1220px,calc(100vw-80px))] -translate-x-1/2 overflow-auto px-6 py-4"
+              : "left-0 w-64 p-4"
+          }`}
+        >
           <p className="mb-3 text-xs font-black uppercase tracking-[0.12em] text-black/45">
             {label}
           </p>
 
+          <div
+            className={
+              isSizeFilter
+                ? "grid grid-cols-5 gap-x-8 gap-y-2 xl:grid-cols-9"
+                : ""
+            }
+          >
           {options.map((option) => (
             <label
               key={option}
-              className="mb-3 flex cursor-pointer items-center gap-3 text-sm font-semibold text-black/75"
+              className={`flex cursor-pointer items-center gap-3 text-sm font-semibold text-black/75 ${
+                isSizeFilter ? "min-w-0" : "mb-3"
+              }`}
             >
               <input
                 type="checkbox"
                 checked={values.includes(option)}
                 onChange={() => onChange(toggleValue(values, option))}
-                className="size-4 accent-[#c9a16b]"
+                className="size-4 shrink-0 accent-[#D4AF36]"
               />
-              <span>{option}</span>
+              <span className="truncate">{option}</span>
             </label>
           ))}
+          </div>
         </div>
       ) : null}
     </div>
   );
 }
-

@@ -421,7 +421,7 @@ export default function Navbar() {
   ref={headerRef}
   className="fixed left-0 right-0 top-0 z-[100] border-b border-black/10 bg-[#ffff] text-black "
 >
-      <nav className="relative mx-auto grid h-20 max-w-[1500px] grid-cols-[46px_minmax(135px,1fr)_120px] items-center gap-1 px-3 sm:grid-cols-[52px_minmax(190px,1fr)_150px] sm:px-6 xl:h-24 xl:grid-cols-[minmax(300px,0.8fr)_minmax(420px,1fr)_auto] xl:gap-8 xl:px-10">
+      <nav className="relative mx-auto grid h-10 max-w-[1500px] grid-cols-[46px_minmax(135px,1fr)_120px] items-center gap-1 px-3 sm:grid-cols-[52px_minmax(190px,1fr)_150px] sm:px-6 xl:h-20 xl:grid-cols-[minmax(300px,0.8fr)_minmax(420px,1fr)_auto] xl:gap-8 xl:px-10">
           <div className="flex items-center xl:hidden">
             {showMobileBackButton ? (
               <button

@@ -98,6 +98,60 @@ details summary {
   color: #ffffff;
 }
 
+.myntra-price-range {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+.myntra-price-range:focus {
+  outline: none;
+}
+
+.myntra-price-range::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #D4AF36 0,
+    #D4AF36 var(--price-progress),
+    #d4d5d9 var(--price-progress),
+    #d4d5d9 100%
+  );
+}
+
+.myntra-price-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border: 2px solid #D4AF36;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(212, 175, 54, 0.12);
+}
+
+.myntra-price-range::-moz-range-track {
+  height: 2px;
+  border-radius: 999px;
+  background: #d4d5d9;
+}
+
+.myntra-price-range::-moz-range-progress {
+  height: 2px;
+  border-radius: 999px;
+  background: #D4AF36;
+}
+
+.myntra-price-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #D4AF36;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
 /* Fix oversized headings */
 main h1 {
   font-size: clamp(2rem, 3.6vw, 3.8rem) !important;

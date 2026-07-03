@@ -461,11 +461,24 @@ export default function ProductPurchasePanel({
           <p className="hidden lg:block">
             Please enter PIN code to check delivery time &amp; Pay on Delivery Availability
           </p>
-          <p><span className="font-black">Express delivery</span> might be available</p>
-          <p><span className="font-black">Pay on delivery</span> might be available</p>
-          <p>
-            <span className="font-black">Hassle free 7, 15 and 30 days</span> Return
-            &amp; Exchange might be available
+          <p className="flex items-center gap-3">
+            <DeliveryTruckIcon />
+            <span>
+              <span className="font-black">Express delivery</span> might be available
+            </span>
+          </p>
+          <p className="flex items-center gap-3">
+            <CashIcon />
+            <span>
+              <span className="font-black">Pay on delivery</span> might be available
+            </span>
+          </p>
+          <p className="flex items-center gap-3">
+            <ReturnIcon />
+            <span>
+              <span className="font-black">Hassle free 7, 15 and 30 days</span>{" "}
+              Return &amp; Exchange might be available
+            </span>
           </p>
         </div>
       </div>
@@ -648,5 +661,64 @@ export default function ProductPurchasePanel({
         </div>
       </section>
     </>
+  );
+}
+
+function DeliveryTruckIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="size-6 shrink-0 text-[#D4AF36]"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.8"
+    >
+      <path d="M3 7h11v9H3z" />
+      <path d="M14 10h3l3 3v3h-6z" />
+      <circle cx="7" cy="18" r="1.5" />
+      <circle cx="17" cy="18" r="1.5" />
+    </svg>
+  );
+}
+
+function CashIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="size-6 shrink-0 text-[#D4AF36]"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.8"
+    >
+      <rect x="3" y="6" width="18" height="12" rx="2" />
+      <circle cx="12" cy="12" r="2.6" />
+      <path d="M6.5 9.5h1.2" />
+      <path d="M16.3 14.5h1.2" />
+    </svg>
+  );
+}
+
+function ReturnIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="size-6 shrink-0 text-[#D4AF36]"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.8"
+    >
+      <path d="M9 7H5v4" />
+      <path d="M5.5 11A7 7 0 1 0 8 5.8" />
+      <path d="M5 7.2 8.4 10.6" />
+    </svg>
   );
 }

@@ -23,7 +23,7 @@ export default function Logo({ dark = false, size = "nav" }: LogoProps) {
         className={`relative h-full w-full`}
       >
         <Image
-          src="/Logo-black.png"
+          src="/Logo1.png"
           alt="Lotus Impex Global Exporters"
           fill
           priority

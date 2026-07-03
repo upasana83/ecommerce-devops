@@ -248,7 +248,7 @@ export default function ProductImageGallery({
         ) : null}
       </div>
 
-      <div className="hidden gap-px sm:grid sm:grid-cols-2">
+      <div className="hidden gap-2 bg-white sm:grid sm:grid-cols-2">
         {images.slice(0, 4).map((item, index) => (
           <div
             key={`${item.src}-${index}`}

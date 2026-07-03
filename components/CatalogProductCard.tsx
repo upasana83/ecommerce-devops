@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import AddToEnquiryButton from "@/components/AddToEnquiryButton";
+import WishlistLoginButton from "@/components/WishlistLoginButton";
 import type { ExportProduct } from "@/data/products";
 
 type CatalogProductCardProps = {
@@ -23,6 +24,31 @@ const fallbackImages: Record<string, string> = {
   "general-goods": "/e-commerce.jpg",
 };
 
+const hoverImageSets: Record<string, string[]> = {
+  "ladies-garments": [
+    "/catalogue-women/21_Catalogue_Dress_01.png",
+    "/catalogue-women/22_Catalogue_Dress_02.png",
+    "/catalogue-women/23_Catalogue_Dress_03.png",
+    "/catalogue-women/24_Catalogue_Dress_04.png",
+    "/catalogue-women/25_Catalogue_Dress_05.png",
+    "/catalogue-women/26_Catalogue_Dress_06.png",
+    "/catalogue-women/27_Catalogue_Dress_07.png",
+    "/catalogue-women/28_Catalogue_Dress_08.png",
+    "/catalogue-women/29_Catalogue_Dress_09.png",
+    "/catalogue-women/30_Catalogue_Dress_10.png",
+  ],
+  "mens-garments": [
+    "/catalogue-mens/classic-formal-shirts.png",
+    "/catalogue-mens/slim-fit-formal-shirts.png",
+    "/catalogue-mens/striped-formal-shirts.png",
+    "/catalogue-mens/casual-cotton-shirts.png",
+    "/catalogue-mens/denim-shirts.png",
+    "/catalogue-mens/printed-casual-shirts.png",
+    "/catalogue-mens/polo-tshirts.png",
+    "/catalogue-mens/jeans-denim-bottoms.png",
+  ],
+};
+
 export default function CatalogProductCard({
   product,
   index = 0,
@@ -31,51 +57,89 @@ export default function CatalogProductCard({
   const fallbackImage =
     fallbackImages[product.categorySlug] || "/product_category.jpg";
   const [imageSrc, setImageSrc] = useState(product.image || fallbackImage);
+  const [hoveringImage, setHoveringImage] = useState(false);
+  const [hoverImageIndex, setHoverImageIndex] = useState(0);
   const rating = (4 + (index % 5) / 10).toFixed(1);
   const ratingCount = index % 2 === 0 ? "1.2k" : "798";
   const price = 499 + ((index * 47) % 700);
   const mrp = price + 900 + ((index * 23) % 700);
   const discount = Math.round(((mrp - price) / mrp) * 100);
-  const hasCatalogueFrame = imageSrc.startsWith("/catalogue-women/");
+  const size = ["M", "L", "XL", "4XL"][index % 4];
+  const hoverImages = useMemo(() => {
+    const baseImage = product.image || fallbackImage;
+    const relatedImages = hoverImageSets[product.categorySlug] || [];
+    const rotatedImages =
+      relatedImages.length > 0
+        ? [
+            ...relatedImages.slice(index % relatedImages.length),
+            ...relatedImages.slice(0, index % relatedImages.length),
+          ]
+        : [];
+
+    return [
+      baseImage,
+      ...rotatedImages.filter((image) => image !== baseImage).slice(0, 7),
+    ];
+  }, [fallbackImage, index, product.categorySlug, product.image]);
+  const activeImageSrc =
+    hoveringImage && hoverImages.length > 1
+      ? hoverImages[hoverImageIndex % hoverImages.length]
+      : imageSrc;
+
+  useEffect(() => {
+    if (!hoveringImage || hoverImages.length <= 1) {
+      return;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setHoverImageIndex((currentIndex) => (currentIndex + 1) % hoverImages.length);
+    }, 850);
+
+    return () => window.clearInterval(intervalId);
+  }, [hoverImages.length, hoveringImage]);
 
   if (variant === "myntra") {
     return (
-      <article className="group min-w-0 self-start bg-white transition hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)]">
-        <Link
-          href={`/products/${product.categorySlug}/${product.slug}`}
-          className="block cursor-pointer"
+      <article className="group min-w-0 self-start overflow-visible bg-white transition hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)]">
+        <div
+          className="relative aspect-[4/5] overflow-hidden bg-white"
+          onMouseEnter={() => {
+            setHoveringImage(true);
+            setHoverImageIndex(1);
+          }}
+          onMouseLeave={() => {
+            setHoveringImage(false);
+            setHoverImageIndex(0);
+          }}
         >
-          <div className="relative aspect-[3/4] overflow-hidden bg-white">
+          <Link
+            href={`/products/${product.categorySlug}/${product.slug}`}
+            className="block h-full cursor-pointer"
+          >
             <Image
-              src={imageSrc}
+              src={activeImageSrc}
               alt={product.imageAlt}
               fill
-              sizes="(max-width: 768px) 50vw, (max-width: 1280px) 25vw, 18vw"
+              sizes="(max-width: 768px) 50vw, (max-width: 1280px) 20vw, 20vw"
               onError={() => setImageSrc(fallbackImage)}
-              className={`object-cover object-center transition duration-500 ${
-                hasCatalogueFrame
-                  ? "scale-[1.07] group-hover:scale-[1.08]"
-                  : "object-cover group-hover:scale-[1.015]"
-              }`}
+              className="scale-[1.03] object-cover object-center transition duration-500"
             />
             <div className="absolute bottom-2 left-2 rounded-sm bg-white/95 px-2 py-1 text-[11px] font-black text-[#282c3f] shadow-sm">
               {rating} <span className="text-[#14958f]">★</span> | {ratingCount}
             </div>
-          </div>
-        </Link>
+          </Link>
 
-        <div className="min-h-[118px] px-3 pb-3 pt-3">
+        </div>
+
+        <div className="relative h-[108px] overflow-visible bg-white px-3 pb-2 pt-2">
           <Link
             href={`/products/${product.categorySlug}/${product.slug}`}
-            className="cursor-pointer"
+            className="block cursor-pointer transition-opacity duration-150 group-hover:opacity-0 group-focus-within:opacity-0"
           >
-            <p className="truncate text-[15px] font-black leading-5 text-[#282c3f]">
-              Lotus Impex
-            </p>
-            <h3 className="mt-1 truncate text-sm font-semibold leading-5 text-[#535766]">
+            <h3 className="truncate text-sm font-semibold leading-5 text-[#535766]">
               {product.shortName || product.name}
             </h3>
-            <p className="mt-2 truncate text-sm font-black leading-5 text-[#282c3f]">
+            <p className="mt-1 truncate text-sm font-black leading-5 text-[#282c3f]">
               Rs. {price}{" "}
               <span className="text-xs font-normal text-[#7e818c] line-through">
                 Rs. {mrp}
@@ -85,15 +149,48 @@ export default function CatalogProductCard({
               </span>
             </p>
           </Link>
+
+          <div className="pointer-events-none absolute inset-x-3 top-1.5 bg-white opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+            <div className="mb-1.5 flex justify-center gap-1">
+              {Array.from({ length: 8 }).map((_, dotIndex) => (
+                <span
+                  key={dotIndex}
+                  className={`size-1 rounded-full ${
+                    dotIndex === hoverImageIndex % 8 ? "bg-[#D4AF36]" : "bg-[#d4d5d9]"
+                  }`}
+                />
+              ))}
+            </div>
+          <WishlistLoginButton
+  label
+  product={product}
+  className="h-8 min-h-8 rounded-[3px] border border-[#d4d5d9] px-2 py-0 text-[11px] font-semibold"
+/>
+          <p className="mt-0.5 truncate text-[11px] leading-2 text-[#535766]">
+              Sizes: {size}
+            </p>
+        <p className="truncate text-[13px] font-bold leading-4 text-[#282c3f]">
+              Rs. {price}{" "}
+              <span className="text-xs font-normal text-[#7e818c] line-through">
+                Rs. {mrp}
+              </span>{" "}
+              <span className="text-xs font-normal text-[#ff905a]">
+                ({discount}% OFF)
+              </span>
+            </p>
+         {/* <p className="truncate text-[10px] font-bold leading-4 text-[#D4AF36]">
+              Only Few Left!
+            </p> */}
+          </div>
         </div>
       </article>
     );
   }
 
   return (
-    <article className="group overflow-hidden bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10">
+    <article className="group overflow-visible bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10">
       <Link href={`/products/${product.categorySlug}/${product.slug}`}>
-       <div className="relative aspect-[4/3] overflow-hidden bg-white">
+       <div className="relative aspect-[4/3] overflow-visible bg-white">
           <Image
             src={imageSrc}
             alt=""
