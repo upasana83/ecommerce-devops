@@ -421,7 +421,7 @@ export default function Navbar() {
   ref={headerRef}
   className="fixed left-0 right-0 top-0 z-[100] border-b border-black/10 bg-[#ffff] text-black "
 >
-      <nav className="relative mx-auto grid h-10 max-w-[1500px] grid-cols-[46px_minmax(135px,1fr)_120px] items-center gap-1 px-3 sm:grid-cols-[52px_minmax(190px,1fr)_150px] sm:px-6 xl:h-20 xl:grid-cols-[minmax(300px,0.8fr)_minmax(420px,1fr)_auto] xl:gap-8 xl:px-10">
+      <nav className="relative mx-auto grid h-16 max-w-[1500px] grid-cols-[46px_minmax(135px,1fr)_120px] items-center gap-1 px-3 sm:h-[72px] sm:grid-cols-[52px_minmax(190px,1fr)_150px] sm:px-6 xl:h-24 xl:grid-cols-[minmax(300px,0.8fr)_minmax(420px,1fr)_auto] xl:gap-8 xl:px-10">
           <div className="flex items-center xl:hidden">
             {showMobileBackButton ? (
               <button
@@ -472,7 +472,7 @@ export default function Navbar() {
   <img
     src="/Artboard_1.png"
     alt="Lotus Impex"
-    className="h-13 w-auto sm:h-11"
+    className="h-12 w-auto sm:h-14"
   />
 </Link>
 
@@ -735,7 +735,7 @@ className="relative grid h-10 w-10 place-items-center rounded-full border border
       {searchOpen ? (
         <div
           ref={searchPanelRef}
-          className="fixed inset-x-0 top-20 z-[95] border-b border-black/10 bg-white px-3 py-2 shadow-lg shadow-black/10 sm:px-8 sm:py-3 xl:top-24"
+          className="fixed inset-x-0 top-16 z-[95] border-b border-black/10 bg-white px-3 py-2 shadow-lg shadow-black/10 sm:top-[72px] sm:px-8 sm:py-3 xl:top-24"
         >
           <form
             onSubmit={submitSearch}
@@ -762,7 +762,7 @@ className="relative grid h-10 w-10 place-items-center rounded-full border border
       ) : null}
 
       <div
-        className={`fixed inset-x-0 bottom-0 top-20 z-[120] block transition ${
+        className={`fixed inset-x-0 bottom-0 top-16 z-[120] block transition sm:top-[72px] ${
           open ? "pointer-events-auto" : "pointer-events-none"
         } xl:hidden`}
         aria-hidden={!open}

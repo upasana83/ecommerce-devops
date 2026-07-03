@@ -490,6 +490,7 @@ export default function ProductPurchasePanel({
         <div className="text-[22px] font-bold leading-tight text-[#282c3f]">
           Ratings &amp; Reviews
         </div>
+        
 
         <div className="mt-4 flex min-w-0 items-center gap-2">
           <span className="inline-flex min-h-11 shrink-0 items-center rounded-[9px] bg-[#1fa36f] px-3 text-xl font-bold text-white">
@@ -619,6 +620,7 @@ export default function ProductPurchasePanel({
           <h3 className="text-xl font-black text-[#282c3f]">
             Customer Photos (2)
           </h3>
+          
           <div className="mt-4 flex gap-3">
             {[0, 1].map((item) => (
               <div

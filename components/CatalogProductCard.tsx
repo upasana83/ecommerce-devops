@@ -26,16 +26,16 @@ const fallbackImages: Record<string, string> = {
 
 const hoverImageSets: Record<string, string[]> = {
   "ladies-garments": [
-    "/catalogue-women/21_Catalogue_Dress_01.png",
-    "/catalogue-women/22_Catalogue_Dress_02.png",
-    "/catalogue-women/23_Catalogue_Dress_03.png",
-    "/catalogue-women/24_Catalogue_Dress_04.png",
-    "/catalogue-women/25_Catalogue_Dress_05.png",
-    "/catalogue-women/26_Catalogue_Dress_06.png",
-    "/catalogue-women/27_Catalogue_Dress_07.png",
-    "/catalogue-women/28_Catalogue_Dress_08.png",
-    "/catalogue-women/29_Catalogue_Dress_09.png",
-    "/catalogue-women/30_Catalogue_Dress_10.png",
+    "/catalogue-ai/lotus-kurti-01.png",
+    "/catalogue-ai/lotus-kurti-02.png",
+    "/catalogue-ai/lotus-kurti-03.png",
+    "/catalogue-ai/lotus-kurti-04.png",
+    "/catalogue-ai/lotus-kurti-05.png",
+    "/catalogue-ai/lotus-kurti-06.png",
+    "/catalogue-ai/lotus-kurti-07.png",
+    "/catalogue-ai/lotus-kurti-08.png",
+    "/catalogue-ai/lotus-kurti-09.png",
+    "/catalogue-ai/lotus-kurti-10.png",
   ],
   "mens-garments": [
     "/catalogue-mens/classic-formal-shirts.png",
@@ -81,10 +81,10 @@ export default function CatalogProductCard({
       ...rotatedImages.filter((image) => image !== baseImage).slice(0, 7),
     ];
   }, [fallbackImage, index, product.categorySlug, product.image]);
-  const activeImageSrc =
+  const visibleImageIndex =
     hoveringImage && hoverImages.length > 1
-      ? hoverImages[hoverImageIndex % hoverImages.length]
-      : imageSrc;
+      ? hoverImageIndex % hoverImages.length
+      : 0;
 
   useEffect(() => {
     if (!hoveringImage || hoverImages.length <= 1) {
@@ -93,7 +93,7 @@ export default function CatalogProductCard({
 
     const intervalId = window.setInterval(() => {
       setHoverImageIndex((currentIndex) => (currentIndex + 1) % hoverImages.length);
-    }, 850);
+    }, 1400);
 
     return () => window.clearInterval(intervalId);
   }, [hoverImages.length, hoveringImage]);
@@ -116,14 +116,27 @@ export default function CatalogProductCard({
             href={`/products/${product.categorySlug}/${product.slug}`}
             className="block h-full cursor-pointer"
           >
-            <Image
-              src={activeImageSrc}
-              alt={product.imageAlt}
-              fill
-              sizes="(max-width: 768px) 50vw, (max-width: 1280px) 20vw, 20vw"
-              onError={() => setImageSrc(fallbackImage)}
-              className="scale-[1.03] object-cover object-center transition duration-500"
-            />
+            <div
+              className="flex h-full transition-transform duration-1000 ease-in-out"
+              style={{ transform: `translateX(-${visibleImageIndex * 100}%)` }}
+            >
+              {hoverImages.map((image, imageIndex) => (
+                <div
+                  key={`${image}-${imageIndex}`}
+                  className="relative h-full min-w-full overflow-hidden"
+                >
+                  <Image
+                    src={image}
+                    alt={imageIndex === visibleImageIndex ? product.imageAlt : ""}
+                    aria-hidden={imageIndex !== visibleImageIndex}
+                    fill
+                    sizes="(max-width: 768px) 50vw, (max-width: 1280px) 20vw, 20vw"
+                    onError={() => setImageSrc(fallbackImage)}
+                    className="scale-[1.03] object-cover object-center"
+                  />
+                </div>
+              ))}
+            </div>
             <div className="absolute bottom-2 left-2 rounded-sm bg-white/95 px-2 py-1 text-[11px] font-black text-[#282c3f] shadow-sm">
               {rating} <span className="text-[#14958f]">★</span> | {ratingCount}
             </div>
@@ -156,7 +169,7 @@ export default function CatalogProductCard({
                 <span
                   key={dotIndex}
                   className={`size-1 rounded-full ${
-                    dotIndex === hoverImageIndex % 8 ? "bg-[#D4AF36]" : "bg-[#d4d5d9]"
+                    dotIndex === visibleImageIndex % 8 ? "bg-[#D4AF36]" : "bg-[#d4d5d9]"
                   }`}
                 />
               ))}

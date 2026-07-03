@@ -741,7 +741,7 @@ export default function ProductCategoryClient({
 
       <section
         ref={topFilterBarRef}
-        className="sticky top-16 z-50 hidden border-b border-[#e9e9ed] bg-white px-5 py-0 sm:top-20 sm:px-8 lg:block lg:px-10 xl:top-24"
+        className="sticky top-16 z-50 hidden border-b border-[#e9e9ed] bg-white px-5 py-0 sm:top-[72px] sm:px-8 lg:block lg:px-10 xl:top-24"
       >
         <div className="mx-auto flex max-w-[1800px] items-start justify-between gap-4 py-2">
           <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
