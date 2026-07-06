@@ -743,8 +743,9 @@ export default function ProductCategoryClient({
         ref={topFilterBarRef}
         className="sticky top-16 z-50 hidden border-b border-[#e9e9ed] bg-white px-5 py-0 sm:top-[72px] sm:px-8 lg:block lg:px-10 xl:top-24"
       >
-        <div className="mx-auto flex max-w-[1800px] items-start justify-between gap-4 py-2">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="mx-auto grid max-w-[1800px] grid-cols-1 lg:grid-cols-[280px_1fr] items-start gap-4 py-2">
+          {/* Left column aligns with the sidebar: Filters + Clear All */}
+          <div className="flex items-center gap-4">
             <p className="text-base font-black uppercase text-black">Filters</p>
             <button
               type="button"
@@ -754,167 +755,167 @@ export default function ProductCategoryClient({
             >
               Clear All
             </button>
-
-            <TopFilterMenu
-              label="Bundles"
-              options={bundleOptions}
-              values={bundleFilters}
-              open={openTopFilter === "Bundles"}
-              onToggle={() =>
-                setOpenTopFilter(openTopFilter === "Bundles" ? null : "Bundles")
-              }
-              onChange={setBundleFilters}
-            />
-            <TopFilterMenu
-              label="Country of Origin"
-              options={countryOptions}
-              values={countryFilters}
-              open={openTopFilter === "Country of Origin"}
-              onToggle={() =>
-                setOpenTopFilter(
-                  openTopFilter === "Country of Origin" ? null : "Country of Origin"
-                )
-              }
-              onChange={setCountryFilters}
-            />
-
-            {topMoreOpen ? (
-              <>
-                {(Object.keys(moreTopFilterOptions) as MoreTopFilterName[]).map(
-                  (filterName) => (
-                    <TopFilterMenu
-                      key={filterName}
-                      label={filterName}
-                      options={moreTopFilterOptions[filterName]}
-                      values={moreTopFilters[filterName]}
-                      open={openTopFilter === filterName}
-                      onToggle={() =>
-                        setOpenTopFilter(
-                          openTopFilter === filterName ? null : filterName
-                        )
-                      }
-                      onChange={(nextValues) =>
-                        setMoreTopFilters((filters) => ({
-                          ...filters,
-                          [filterName]: nextValues,
-                        }))
-                      }
-                    />
-                  )
-                )}
-                <TopFilterMenu
-                  label="Size"
-                  options={sizeOptions}
-                  values={sizeFilters}
-                  open={openTopFilter === "Size"}
-                  onToggle={() =>
-                    setOpenTopFilter(openTopFilter === "Size" ? null : "Size")
-                  }
-                  onChange={setSizeFilters}
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    setTopMoreOpen(false);
-                    setOpenTopFilter(null);
-                  }}
-                  className="text-sm font-black text-[#D4AF36] transition hover:text-[#b88f21]"
-                >
-                  Show less
-                </button>
-              </>
-            ) : (
-              <>
-                <TopFilterMenu
-                  label="Size"
-                  options={sizeOptions}
-                  values={sizeFilters}
-                  open={openTopFilter === "Size"}
-                  onToggle={() =>
-                    setOpenTopFilter(openTopFilter === "Size" ? null : "Size")
-                  }
-                  onChange={setSizeFilters}
-                />
-                <TopFilterMenu
-                  label="Color Family"
-                  options={colorOptions.map((option) => option.label)}
-                  values={colorFilters}
-                  open={openTopFilter === "Color Family"}
-                  onToggle={() =>
-                    setOpenTopFilter(
-                      openTopFilter === "Color Family" ? null : "Color Family"
-                    )
-                  }
-                  onChange={setColorFilters}
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    setTopMoreOpen(true);
-                    setOpenTopFilter(null);
-                  }}
-                  className="text-sm font-black text-[#282c3f] transition hover:text-[#D4AF36]"
-                >
-                  + 14 more
-                </button>
-              </>
-            )}
-
-            {["Bundles", "Country of Origin", "Size", "Color Family"].map(
-              (item) => (
-                <button
-                  key={item}
-                  type="button"
-                  className="hidden"
-                >
-                  {item} <span className="text-black/35">⌄</span>
-                </button>
-              )
-            )}
-
           </div>
 
-          <div
-            className="relative hidden shrink-0 md:block"
-            onMouseEnter={() => setSortOpen(true)}
-            onMouseLeave={() => setSortOpen(false)}
-          >
-            <button
-              type="button"
-              className="flex h-8 w-[255px] items-center justify-between border border-[#d4d5d9] bg-white px-3 text-sm text-[#282c3f]"
-            >
-              <span>
-                Sort by :{" "}
-                <span className="font-black">
-                  {sortOptions.find((option) => option.value === sort)?.label ||
-                    "Recommended"}
-                </span>
-              </span>
-
-              <DropdownChevron
-                className={`size-4 text-[#94969f] transition ${
-                  sortOpen ? "rotate-180" : ""
-                }`}
+          {/* Right column aligns with products: top filter menus and sort */}
+          <div className="flex items-start justify-between">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
+              <TopFilterMenu
+                label="Bundles"
+                options={bundleOptions}
+                values={bundleFilters}
+                open={openTopFilter === "Bundles"}
+                onToggle={() =>
+                  setOpenTopFilter(openTopFilter === "Bundles" ? null : "Bundles")
+                }
+                onChange={setBundleFilters}
               />
-            </button>
+              <TopFilterMenu
+                label="Country of Origin"
+                options={countryOptions}
+                values={countryFilters}
+                open={openTopFilter === "Country of Origin"}
+                onToggle={() =>
+                  setOpenTopFilter(
+                    openTopFilter === "Country of Origin" ? null : "Country of Origin"
+                  )
+                }
+                onChange={setCountryFilters}
+              />
 
-            {sortOpen && (
-              <div className="absolute right-0 top-full z-50 w-[190px] border border-[#d4d5d9] bg-white py-1 shadow-xl">
-                {sortOptions.map((option) => (
+              {topMoreOpen ? (
+                <>
+                  {(Object.keys(moreTopFilterOptions) as MoreTopFilterName[]).map(
+                    (filterName) => (
+                      <TopFilterMenu
+                        key={filterName}
+                        label={filterName}
+                        options={moreTopFilterOptions[filterName]}
+                        values={moreTopFilters[filterName]}
+                        open={openTopFilter === filterName}
+                        onToggle={() =>
+                          setOpenTopFilter(
+                            openTopFilter === filterName ? null : filterName
+                          )
+                        }
+                        onChange={(nextValues) =>
+                          setMoreTopFilters((filters) => ({
+                            ...filters,
+                            [filterName]: nextValues,
+                          }))
+                        }
+                      />
+                    )
+                  )}
+                  <TopFilterMenu
+                    label="Size"
+                    options={sizeOptions}
+                    values={sizeFilters}
+                    open={openTopFilter === "Size"}
+                    onToggle={() =>
+                      setOpenTopFilter(openTopFilter === "Size" ? null : "Size")
+                    }
+                    onChange={setSizeFilters}
+                  />
                   <button
-                    key={option.value}
                     type="button"
                     onClick={() => {
-                      setSort(option.value);
-                      setSortOpen(false);
+                      setTopMoreOpen(false);
+                      setOpenTopFilter(null);
                     }}
-                    className="flex w-full items-center px-3 py-1.5 text-left text-xs font-medium text-[#282c3f] hover:bg-gray-50"
+                    className="text-sm font-black text-[#D4AF36] transition hover:text-[#b88f21]"
                   >
-                    {option.label}
+                    Show less
                   </button>
-                ))}
-              </div>
-            )}
+                </>
+              ) : (
+                <>
+                  <TopFilterMenu
+                    label="Size"
+                    options={sizeOptions}
+                    values={sizeFilters}
+                    open={openTopFilter === "Size"}
+                    onToggle={() =>
+                      setOpenTopFilter(openTopFilter === "Size" ? null : "Size")
+                    }
+                    onChange={setSizeFilters}
+                  />
+                  <TopFilterMenu
+                    label="Color Family"
+                    options={colorOptions.map((option) => option.label)}
+                    values={colorFilters}
+                    open={openTopFilter === "Color Family"}
+                    onToggle={() =>
+                      setOpenTopFilter(
+                        openTopFilter === "Color Family" ? null : "Color Family"
+                      )
+                    }
+                    onChange={setColorFilters}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTopMoreOpen(true);
+                      setOpenTopFilter(null);
+                    }}
+                    className="text-sm font-black text-[#282c3f] transition hover:text-[#D4AF36]"
+                  >
+                    + 14 more
+                  </button>
+                </>
+              )}
+
+              {["Bundles", "Country of Origin", "Size", "Color Family"].map(
+                (item) => (
+                  <button key={item} type="button" className="hidden">
+                    {item} <span className="text-black/35">⌄</span>
+                  </button>
+                )
+              )}
+            </div>
+
+            <div
+              className="relative hidden shrink-0 md:block"
+              onMouseEnter={() => setSortOpen(true)}
+              onMouseLeave={() => setSortOpen(false)}
+            >
+              <button
+                type="button"
+                className="flex h-8 w-[255px] items-center justify-between border border-[#d4d5d9] bg-white px-3 text-sm text-[#282c3f]"
+              >
+                <span>
+                  Sort by :{" "}
+                  <span className="font-black">
+                    {sortOptions.find((option) => option.value === sort)?.label ||
+                      "Recommended"}
+                  </span>
+                </span>
+
+                <DropdownChevron
+                  className={`size-4 text-[#94969f] transition ${
+                    sortOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {sortOpen && (
+                <div className="absolute right-0 top-full z-50 w-[190px] border border-[#d4d5d9] bg-white py-1 shadow-xl">
+                  {sortOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => {
+                        setSort(option.value);
+                        setSortOpen(false);
+                      }}
+                      className="flex w-full items-center px-3 py-1.5 text-left text-xs font-medium text-[#282c3f] hover:bg-gray-50"
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
